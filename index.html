@@ -13425,6 +13425,8 @@ if (typeof module !== "undefined" && module.exports) {
 //   shops[]     … 店舗配列。並び順は行程・場所の順であり、ランキングではない
 //     name / category / area（場所の目安）/ specialty（名物）
 //     hours / closed（営業時間・定休日）/ officialUrl（店舗公式URL）
+//     gmapQuery（Googleマップ検索クエリ。同名他店を避けるため店名＋地域・ランドマークで指定し、
+//     画面側で公式検索URL https://www.google.com/maps/search/?api=1&query= に載せる）
 //     sourceUrl（出典）/ checkedAt（確認日）/ note（要確認・注意）
 //
 // 原則:
@@ -13445,6 +13447,7 @@ const DAY_ROUTE_SHOPS = [
         hours: "9:00〜16:30（最終受付16:00、12:00〜13:00は清掃のため入館不可）",
         closed: "年末年始（12/29〜1/3）",
         officialUrl: "https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/sigure.html",
+        gmapQuery: "時雨亭 兼六園 金沢",
         sourceUrl: "https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/sigure.html",
         checkedAt: "2026-12-13",
         note: "石川県公式。貸切利用時は入館できない場合あり。お点前体験はなし",
@@ -13457,6 +13460,7 @@ const DAY_ROUTE_SHOPS = [
         hours: "9:00〜12:00／13:00〜16:30（最終入館16:00）",
         closed: "年末年始（12/29〜1/3）",
         officialUrl: "https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/about/facility.php",
+        gmapQuery: "玉泉庵 金沢城公園",
         sourceUrl: "https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/about/facility.php",
         checkedAt: "2026-12-13",
         note: "石川県公式。貸切利用時は入館できない場合あり",
@@ -13469,6 +13473,7 @@ const DAY_ROUTE_SHOPS = [
         hours: "10:00〜17:00（季節により異なる）※公式観光協会掲載。閉店時刻は要確認",
         closed: "水曜日（祝日・予約状況により変更の場合あり）",
         officialUrl: "https://www.miyoshian.net/",
+        gmapQuery: "三芳庵 兼六園 金沢",
         sourceUrl: "https://kenrokuen.or.jp/chamise/miyoshian/",
         checkedAt: "2026-12-13",
         note: "営業時間は兼六園観光協会公式掲載。店舗公式サイトでの時間表記は要確認",
@@ -13481,6 +13486,7 @@ const DAY_ROUTE_SHOPS = [
         hours: "要確認（店舗公式サイトで最新を確認）",
         closed: "要確認",
         officialUrl: "https://kenrokutei.com/",
+        gmapQuery: "兼六亭 兼六園 金沢",
         sourceUrl: "https://kenrokuen.or.jp/chamise/kenrokutei/",
         checkedAt: "2026-12-13",
         note: "営業時間・定休日は店舗公式サイトで要確認。観光協会掲載は旧情報の可能性あり",
@@ -13493,6 +13499,7 @@ const DAY_ROUTE_SHOPS = [
         hours: "9:00〜16:30（昼の食事9:00〜14:30、夜は予約のみ）",
         closed: "不定休",
         officialUrl: "https://www.tsutsumitei.jp/",
+        gmapQuery: "堤亭 兼六園 金沢",
         sourceUrl: "https://www.tsutsumitei.jp/",
         checkedAt: "2026-12-13",
         note: "店舗公式。入園前・入園後どちらでも利用可",
@@ -13505,6 +13512,7 @@ const DAY_ROUTE_SHOPS = [
         hours: "1階カフェ10:00〜16:30（L.O.平日16:00、土日16:30）／2階昼食11:00〜15:00（L.O.14:00）",
         closed: "水曜日（季節により変更の場合あり）",
         officialUrl: "https://kenrokuen.jp/",
+        gmapQuery: "見城亭 兼六園 金沢",
         sourceUrl: "https://kenrokuen.jp/shop-date/",
         checkedAt: "2026-12-13",
         note: "店舗公式。朝食・夕食は要問合せ。懐華樓の姉妹店",
@@ -13523,6 +13531,7 @@ const DAY_ROUTE_SHOPS = [
         hours: "9:30〜17:30（冬期12〜2月は9:30〜17:00）",
         closed: "無休（公式掲載。予告なく変更の場合あり）",
         officialUrl: "http://www.ochaya-shima.com/info/info.html",
+        gmapQuery: "志摩 ひがし茶屋街 金沢 東山",
         sourceUrl: "http://www.ochaya-shima.com/info/info.html",
         checkedAt: "2026-12-13",
         note: "店舗公式。入館料一般600円",
@@ -13535,6 +13544,7 @@ const DAY_ROUTE_SHOPS = [
         hours: "10:00〜17:00（サロンL.O.平日16:00、土日16:30）",
         closed: "不定休（公式カレンダーで確認）",
         officialUrl: "https://www.kaikaro.jp/",
+        gmapQuery: "懐華樓 金沢 ひがし茶屋街",
         sourceUrl: "https://www.kaikaro.jp/visit/",
         checkedAt: "2026-12-13",
         note: "店舗公式。建物見学料大人750円。夜は一見さんお断りのお座敷",
@@ -13553,6 +13563,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "1F売店10:00〜19:00／2F・3F喫茶室10:30〜19:00（L.O.18:30）",
         "closed": "無休（公式掲載）",
         "officialUrl": "https://funawa.jp/",
+        "gmapQuery": "舟和 本店 浅草1-22-10",
         "sourceUrl": "https://funawa.jp/fr/129",
         "checkedAt": "2026-12-13",
         "note": "店舗公式の店舗情報で確認"
@@ -13571,6 +13582,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "24時間",
         "closed": "年中無休（公式掲載）",
         "officialUrl": "https://www.kiyomura.co.jp/store/detail/1",
+        "gmapQuery": "すしざんまい 本店 築地",
         "sourceUrl": "https://www.kiyomura.co.jp/store/detail/1",
         "checkedAt": "2026-12-13",
         "note": "運営会社公式の店舗ページで確認"
@@ -13589,6 +13601,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "8:30〜18:00（季節により多少変動）",
         "closed": "要確認（公式店舗ページに定休日の記載なし）",
         "officialUrl": "https://www.8284.co.jp/shop/kiyomizu.html",
+        "gmapQuery": "本家西尾八ッ橋 清水店 京都",
         "sourceUrl": "https://www.8284.co.jp/shop/kiyomizu.html",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。定休日は要確認"
@@ -13607,6 +13620,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜22:00（提供〜21:30）／日曜・祝日11:00〜21:00（提供〜20:30）",
         "closed": "火曜日（祝日・祭事の際は営業）",
         "officialUrl": "https://www.izuu.jp/",
+        "gmapQuery": "いづう 本店 祇園 京都",
         "sourceUrl": "https://www.izuu.jp/eating/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で確認"
@@ -13625,6 +13639,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:00〜19:00（公式お店紹介の店舗情報）",
         "closed": "水曜日",
         "officialUrl": "https://www.bamensyoueidou.jp/",
+        "gmapQuery": "馬面昭栄堂 あわら市春宮",
         "sourceUrl": "https://www.bamensyoueidou.jp/company/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。公式トップに8:00〜の表記もあるため開店時刻は要確認"
@@ -13643,6 +13658,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "8:30〜16:30（L.O.16:00。料理により受付終了時刻が異なる）",
         "closed": "年中無休（公式FAQ掲載）",
         "officialUrl": "https://yamanisuisan.com/toujinbou/",
+        "gmapQuery": "やまに水産 東尋坊",
         "sourceUrl": "https://yamanisuisan.com/toujinbou/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。越前がにの提供時期・ラストオーダーは公式FAQで要確認"
@@ -13661,6 +13677,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:00〜16:00",
         "closed": "毎週水曜日",
         "officialUrl": "https://tsurugasp.com/akan-pandepan/",
+        "gmapQuery": "Pan de Pan 阿寒湖温泉",
         "sourceUrl": "https://tsurugasp.com/akan-pandepan/sweets/",
         "checkedAt": "2026-12-20",
         "note": "鶴雅グループ公式（https本文確認）。2025年5月から定休日は毎週水曜日のみ（公式お知らせ）。最新は公式で確認"
@@ -13679,6 +13696,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜21:00（L.O.20:30）",
         "closed": "月1回火曜日（日付は要確認）",
         "officialUrl": "https://izumiya946.jp/",
+        "gmapQuery": "レストラン泉屋 総本店 釧路",
         "sourceUrl": "https://izumiya946.jp/aboutus.html",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。行程の昼食は阿寒湖側のため、こちらは釧路着後の夕食候補。休業日は公式案内（Facebook）で要確認"
@@ -13697,6 +13715,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜15:00（L.O.14:30、そばが無くなり次第終了）",
         "closed": "木曜日（臨時休業あり）",
         "officialUrl": "https://www.bashokan.co.jp/",
+        "gmapQuery": "芭蕉館 平泉",
         "sourceUrl": "https://www.bashokan.co.jp/shop",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。営業日カレンダーを公式で確認"
@@ -13715,6 +13734,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:30〜15:00頃（売り切り次第終了、多少のずれあり）",
         "closed": "不定休、冬期休業12月〜3月上旬頃",
         "officialUrl": "https://www.instagram.com/kakkou_dango/",
+        "gmapQuery": "郭公だんご 厳美渓",
         "sourceUrl": "https://www.ichitabi.jp/gourmet/data.php?p=13",
         "checkedAt": "2026-12-13",
         "note": "店舗公式サイトはなく、公式Instagramを一関市観光協会公式が案内。休業日はInstagramで要確認。冬期は利用不可"
@@ -13733,6 +13753,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜17:00",
         "closed": "火・水曜日（木曜・不定休あり）",
         "officialUrl": "https://www.shougetsu-web.com/index",
+        "gmapQuery": "松月 沼津市内浦三津",
         "sourceUrl": "https://www.shougetsu-web.com/about",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。休みの案内が公式お知らせに出るため最新は公式で確認"
@@ -13751,6 +13772,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "平日8:00〜15:00（ラスト14:30）／土日祝7:00〜15:30（ラスト15:00）",
         "closed": "水曜日（祝日の場合火曜日に振替）",
         "officialUrl": "https://uogashi-maruten.co.jp/gozenya/",
+        "gmapQuery": "魚河岸丸天 沼津港",
         "sourceUrl": "https://uogashi-maruten.co.jp/gozenya/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。行程の昼食は内浦側のため、こちらは沼津港での早め夕食・軽食候補。繁忙期は時間変更あり"
@@ -13769,6 +13791,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜19:00",
         "closed": "要確認（A-FACTORY公式店舗ページに定休日の記載なし。施設は不定休）",
         "officialUrl": "https://afactory-abc.com/shop/gelato-natura-due/",
+        "gmapQuery": "Gelato natura due A-FACTORY 青森",
         "sourceUrl": "https://afactory-abc.com/shop/gelato-natura-due/",
         "checkedAt": "2026-12-13",
         "note": "A-FACTORY公式。ねぶた期間は営業時間変更の可能性があるため要確認"
@@ -13781,6 +13804,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜18:00（L.O.17:30）",
         "closed": "要確認（公式は「今月の営業時間」を確認するよう案内）",
         "officialUrl": "https://afactory-abc.com/shop/galetteria-da-sasino/",
+        "gmapQuery": "Galetteria Da Sasino A-FACTORY 青森",
         "sourceUrl": "https://afactory-abc.com/shop/galetteria-da-sasino/",
         "checkedAt": "2026-12-13",
         "note": "A-FACTORY公式。ねぶた期間の営業時間・定休日は要確認"
@@ -13799,6 +13823,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "要確認（日により異なる。公式レストラン営業時間ページで確認）",
         "closed": "要確認（パーク営業日に準じる想定。公式で確認）",
         "officialUrl": "https://www.legoland.jp/resort-guide/legoland/food/knight-s-table-restaurant/",
+        "gmapQuery": "ナイト・テーブル・レストラン レゴランド・ジャパン",
         "sourceUrl": "https://legoland.jp/resort-guide/legoland/operation-schedule/",
         "checkedAt": "2026-12-13",
         "note": "レゴランド公式。入園チケットが必要。営業時間は日別カレンダーで要確認"
@@ -13817,6 +13842,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "土・日・祝13:00〜18:30（公式掲載の営業日程。変更日あり）",
         "closed": "平日は営業日程外（要確認。入荷状況で当日店休の場合あり）",
         "officialUrl": "https://www.makerspier.com/shop/tea_lounge_roman.html",
+        "gmapQuery": "PopIn Candy メイカーズピア 名古屋",
         "sourceUrl": "https://www.makerspier.com/shop/tea_lounge_roman.html",
         "checkedAt": "2026-12-13",
         "note": "メイカーズピア公式。平日訪問時は利用できない可能性があるため要確認"
@@ -13835,6 +13861,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "8:00〜18:00",
         "closed": "月曜日（祝日の場合は翌火曜）",
         "officialUrl": "http://www.furukawaseika.jp/",
+        "gmapQuery": "ふる川製菓 笠間市笠間",
         "sourceUrl": "http://www.furukawaseika.jp/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で確認"
@@ -13847,6 +13874,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:30〜22:00（公式表記。昼・夜の営業区分は要確認）",
         "closed": "月曜日",
         "officialUrl": "http://niwacafe.net/",
+        "gmapQuery": "庭カフェKULA 笠間",
         "sourceUrl": "http://niwacafe.net/about/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。行程の昼食は工芸の丘周辺のため、こちらは門前での遅め昼食・休憩候補として行程調整が必要。夜営業の曜日は要確認"
@@ -13865,6 +13893,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:00〜20:00",
         "closed": "なし（公式掲載）",
         "officialUrl": "https://www.rag-s.com/shop_list/universe_sannai",
+        "gmapQuery": "ラグノオ ユニバース三内店 青森",
         "sourceUrl": "https://www.rag-s.com/shop_list/universe_sannai",
         "checkedAt": "2026-12-13",
         "note": "店舗公式の店舗ページで時間・定休日を確認。商品は公式商品ページ掲載品で、店舗取扱は要確認"
@@ -13883,6 +13912,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "7:00〜16:00（のっけ丼。ご飯が無くなり次第終了、店により異なる）",
         "closed": "毎週火曜日（GW・ねぶた期間・お盆・年末年始は変更の場合あり）",
         "officialUrl": "https://nokkedon.jp/",
+        "gmapQuery": "青森魚菜センター 古川市場 のっけ丼",
         "sourceUrl": "https://aomori-tourism.com/spot/detail_1891.html",
         "checkedAt": "2026-12-13",
         "note": "公式サイトと青森県公式観光サイトで確認。行程の昼食は美術館側のため、こちらは出発前・帰着後の食事候補。月別営業カレンダーは公式で確認"
@@ -13901,6 +13931,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:30〜15:00／17:30〜21:00（L.O.20:30）※直島町観光協会公式掲載",
         "closed": "火曜日＋不定休",
         "officialUrl": "https://cafesalon-naka-oku.jimdofree.com/%E3%83%95%E3%83%BC%E3%83%89/",
+        "gmapQuery": "カフェサロン中奥 直島",
         "sourceUrl": "http://naoshima.net/ja/foods/foods-6652/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式メニューページと直島町観光協会公式で確認。営業時間・定休日は観光協会掲載のため最新は要確認"
@@ -13919,6 +13950,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "13:00〜17:00",
         "closed": "月曜日（変更は公式案内で確認。天候不順は休業）",
         "officialUrl": "https://www.instagram.com/naoshima_gelato/",
+        "gmapQuery": "naoshima gelato 直島",
         "sourceUrl": "http://naoshima.net/ja/foods/foods-6591/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式Instagramを直島町観光協会公式が案内。午後からの営業のため行程の時間帯に注意"
@@ -13937,6 +13969,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "ランチ11:30〜14:30（L.O.14:00）／ディナー17:00〜22:00（L.O.21:00）",
         "closed": "木曜日、第2・第4月曜日",
         "officialUrl": "https://www.france-ya.jp/",
+        "gmapQuery": "佛蘭西屋 西条 東広島市",
         "sourceUrl": "https://www.kamotsuru.jp/press/14342/",
         "checkedAt": "2026-12-13",
         "note": "賀茂鶴酒造公式プレスリリースで時間・定休日確認。最新は店舗公式で確認"
@@ -13955,6 +13988,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜17:00（カフェは16:30までとされる）※要確認",
         "closed": "要確認（火曜日／第2・第4火曜日の掲載が混在）",
         "officialUrl": "https://kugurimon.com/",
+        "gmapQuery": "くぐり門珈琲店 西条 東広島市",
         "sourceUrl": "https://higashihiroshima-kanko.jp/shop/kugurimon-coffee/",
         "checkedAt": "2026-12-13",
         "note": "東広島市観光サイト掲載。定休日は掲載により異なるため公式・店舗で要確認"
@@ -13973,6 +14007,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "8:30〜18:30（時期により変更あり）※要確認",
         "closed": "不定休※要確認",
         "officialUrl": "https://lovanga.shop-pro.jp/?mode=f1",
+        "gmapQuery": "B★LOVANGA 米原駅",
         "sourceUrl": "https://omotenashi.orite.net/2025/06/shop23/",
         "checkedAt": "2026-12-13",
         "note": "時間・定休日は米原周遊観光キャンペーン公式掲載。店舗公式ページでは時間未確認のため要確認"
@@ -13985,6 +14020,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:30〜13:30（L.O.13:00）／17:00〜21:30（L.O.21:00）",
         "closed": "火曜日",
         "officialUrl": "https://m-banno.com/",
+        "gmapQuery": "すし処 番野 米原市下多良",
         "sourceUrl": "https://m-banno.com/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。行程は農家昼食込みのため、集合前後・解散後の食事候補として掲載"
@@ -14003,6 +14039,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:30〜21:30（L.O.21:00）",
         "closed": "水曜日（祝日の場合は営業）・第4火曜日（12月を除く）",
         "officialUrl": "https://www.d-imai.com/shops/honten/",
+        "gmapQuery": "道頓堀今井 本店",
         "sourceUrl": "https://www.d-imai.com/shops/honten/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。料理教室の試食が昼食のため、散策時の軽食・早め夕食候補"
@@ -14015,6 +14052,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "1F 9:00〜20:00／2F喫茶 11:00〜17:30（L.O.16:30）",
         "closed": "要確認（公式店舗ページに定休日明記なし。喫茶は休業期間あり）",
         "officialUrl": "https://www.rikuro.co.jp/shoplist/134.html",
+        "gmapQuery": "りくろーおじさんの店 なんば本店",
         "sourceUrl": "https://www.rikuro.co.jp/shoplist/134.html",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。定休日は要確認"
@@ -14033,6 +14071,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "本館【販売】10:00〜20:30【飲食】11:30〜14:30(L/O)、14:30〜17:00は柿の葉ずし盛り合わせのみ、17:00〜20:00(L/O)",
         "closed": "毎週月曜日（その他カレンダー確認）",
         "officialUrl": "https://hiraso.jp/shop/shop-nara/",
+        "gmapQuery": "平宗 奈良店 今御門町",
         "sourceUrl": "https://hiraso.jp/shop/shop-nara/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。季節により変更の可能性あり"
@@ -14051,6 +14090,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜19:00（売り切れ次第早めに閉店の場合あり）",
         "closed": "要確認（公式はInstagramで告知）",
         "officialUrl": "https://nakatanidou.jp/shop/",
+        "gmapQuery": "中谷堂 奈良 橋本町",
         "sourceUrl": "https://nakatanidou.jp/shop/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。定休日は公式Instagramで要確認。餅つき時刻は決まっていない"
@@ -14069,6 +14109,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:30〜19:00",
         "closed": "年中無休（公式掲載。変更の場合あり）",
         "officialUrl": "https://www.snaffles.jp/store/",
+        "gmapQuery": "スナッフルス 金森洋物館店 函館",
         "sourceUrl": "https://www.snaffles.jp/store/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。年末年始等は公式お知らせで要確認"
@@ -14087,6 +14128,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:30〜22:00（L.O.21:30、ソフトドリンク21:45）",
         "closed": "要確認（公式店舗ページに定休日明記なし）",
         "officialUrl": "https://luckypierrot.jp/shop/marina/",
+        "gmapQuery": "ラッキーピエロ マリーナ末広店 函館",
         "sourceUrl": "https://luckypierrot.jp/shop/marina/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で時間確認。定休日は要確認"
@@ -14105,6 +14147,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜19:00（17:00以降売り切れ次第終了とされる）",
         "closed": "定休日なし（公式店舗ページ掲載）",
         "officialUrl": "https://kishimotoshokudo-yaedake.gorp.jp/",
+        "gmapQuery": "きしもと食堂 八重岳店 本部町",
         "sourceUrl": "https://kishimotoshokudo-yaedake.gorp.jp/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式ページ掲載。本店（渡久地）は公式サイト未確認のため八重岳店を掲載。売り切れ終了に注意"
@@ -14117,6 +14160,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "店舗10:00〜18:00（L.O.17:30）",
         "closed": "4〜10月毎日営業、11月〜3月毎週水曜日、年末年始（12月30日〜1月4日）",
         "officialUrl": "https://acerola-fresh.jp/",
+        "gmapQuery": "もとぶアセローラフレッシュ 本部町",
         "sourceUrl": "https://acerola-fresh.jp/pages/company",
         "checkedAt": "2026-12-13",
         "note": "会社公式。店舗は並里635-3、本社は並里52-2のため住所に注意"
@@ -14135,6 +14179,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "要確認（公式店舗ページで最新を確認。1F喫茶10:00〜22:00とされる）",
         "closed": "要確認（毎月最終月曜日とされる）",
         "officialUrl": "https://kobe-nishimura.jp/shop/kitanozaka.html",
+        "gmapQuery": "にしむら珈琲店 北野坂店 神戸",
         "sourceUrl": "https://kobe-nishimura.jp/shop/kitanozaka.html",
         "checkedAt": "2026-12-13",
         "note": "公式URL実在確認。時間・定休日は公式ページ本文で直接確認できず要確認"
@@ -14153,6 +14198,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜18:30（売切次第終了）",
         "closed": "毎週月曜日（月曜日が祝日の際は翌日に振替）",
         "officialUrl": "https://www.roushouki.com/shop/",
+        "gmapQuery": "老祥記 南京町 神戸",
         "sourceUrl": "https://www.roushouki.com/shop/",
         "checkedAt": "2026-12-20",
         "note": "店舗公式。2025年2月からの建て替えを経て2026年11月11日に同地で本店が新装オープン（会社発表）。住所・営業時間・定休日は店舗公式で2026-12-20確認"
@@ -14171,6 +14217,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "昼11:00〜15:00（L.O.14:30）／夜17:30〜20:30（L.O.20:00）",
         "closed": "火曜日",
         "officialUrl": "https://w-harmony.jp/shop/akiyoshi/",
+        "gmapQuery": "松山鯛めし 秋嘉 本店",
         "sourceUrl": "https://w-harmony.jp/akiyoshi/",
         "checkedAt": "2026-12-13",
         "note": "運営会社公式。鯛が売り切れた場合は閉店、予約不可とされる"
@@ -14189,6 +14236,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:00〜19:00（日〜木）／9:00〜20:00（金・土）",
         "closed": "要確認（公式店舗ページに定休日明記なし）",
         "officialUrl": "https://www.itm-gr.co.jp/ichiroku/shoplist/?page_id=125",
+        "gmapQuery": "一六本舗 道後本館前店 松山",
         "sourceUrl": "https://www.itm-gr.co.jp/ichiroku/shoplist/?page_id=125",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。定休日は要確認"
@@ -14207,6 +14255,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜21:30（L.O.21:00）",
         "closed": "無休（公式掲載）",
         "officialUrl": "https://www.kisuke.co.jp/jrsendaieki/",
+        "gmapQuery": "味の牛たん喜助 JR仙台駅店",
         "sourceUrl": "https://www.kisuke.co.jp/jrsendaieki/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。中心部昼食枠の候補として駅構内店を掲載"
@@ -14225,6 +14274,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "物販9:00〜21:00／喫茶10:00〜18:00（ラストオーダー）※菓匠三全公式店舗ページの表記どおり。喫茶の閉店時刻は公式に明記なし",
         "closed": "要確認（公式店舗ページに定休日明記なし）",
         "officialUrl": "https://www.sanzen.co.jp/store/078/index.html",
+        "gmapQuery": "ずんだ茶寮 仙台駅ずんだ小径店",
         "sourceUrl": "https://www.sanzen.co.jp/store/078/index.html",
         "checkedAt": "2026-12-21",
         "note": "菓匠三全公式店舗ページで物販9:00-21:00・喫茶10:00-18:00（ラストオーダー）を確認。旧記載の喫茶18:30終了は公式で確認できないため外した。定休日は公式に明記なし"
@@ -14243,6 +14293,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:30〜14:00頃まで（土日は14:30頃まで、売り切れ次第閉店）",
         "closed": "火曜日・水曜日（繁忙期は営業の場合あり）",
         "officialUrl": "https://nomugi.o.oo7.jp/",
+        "gmapQuery": "御そば打処 野麦 松本",
         "sourceUrl": "https://nomugi.o.oo7.jp/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。予約不可、現金のみとされる"
@@ -14261,6 +14312,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:00〜18:00（ソフトクリーム・喫茶10:30〜17:30、喫茶L.O.17:00）",
         "closed": "毎日営業（元旦のみ休み。ソフトクリーム・喫茶は年末年始休業）",
         "officialUrl": "https://www.kaiundo.co.jp/Page/shoplist.aspx",
+        "gmapQuery": "開運堂 本店 松本",
         "sourceUrl": "https://www.kaiundo.co.jp/Page/shoplist.aspx",
         "checkedAt": "2026-12-13",
         "note": "店舗公式"
@@ -14279,6 +14331,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜16:00（15:30オーダーストップ）",
         "closed": "要確認（仙巌園は年中無休・3月第1日曜休園。店舗臨時休業あり）",
         "officialUrl": "https://www.senganen.jp/food/ohkatei-restaurant/",
+        "gmapQuery": "桜華亭 仙巌園 鹿児島",
         "sourceUrl": "https://www.senganen.jp/about/",
         "checkedAt": "2026-12-13",
         "note": "仙巌園公式。入園料別途。桜華亭のみ店舗メンテナンスのため2026年12月21〜23日臨時休業（公式告知）。仙巌園自体は年中無休（3月第1日曜除く）9:00〜17:00"
@@ -14297,6 +14350,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜19:00（L.O.料理18:15／白熊・ドリンク18:30）",
         "closed": "不定休（季節により変更あり）",
         "officialUrl": "https://mujyaki.co.jp/honten1f/",
+        "gmapQuery": "天文館むじゃき 本店 鹿児島",
         "sourceUrl": "https://mujyaki.co.jp/business-information/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。最新は公式お知らせで確認"
@@ -14315,6 +14369,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "月〜土11:00〜21:00、日10:00〜20:00",
         "closed": "無休（ひろめ市場休館日に準ずる）",
         "officialUrl": "https://shop.myojinmaru.jp/shop_guide/",
+        "gmapQuery": "明神丸 ひろめ市場店 高知",
         "sourceUrl": "https://hirome.co.jp/shop-details.php?id=14",
         "checkedAt": "2026-12-13",
         "note": "明神丸公式店舗案内（shop.myojinmaru.jp、2026-12-21確認）でひろめ市場店の所在を確認。営業時間・休みはひろめ市場公式が出典で、明神丸公式店舗案内には時間記載なし。旧店舗ドメイン myojinmaru-hiromeichiba.com は取得不可のため公式店舗案内へ差替え。フードコートのため席予約不可"
@@ -14333,6 +14388,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:30〜19:00",
         "closed": "要確認（公式店舗案内に定休日表記なし）",
         "officialUrl": "https://hamako.com/shop/honten.php",
+        "gmapQuery": "浜幸 はりまや本店 高知",
         "sourceUrl": "https://www.hamako.com/shop/index.php",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。定休日は要確認"
@@ -14351,6 +14407,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00開店（平日11:30）、15:00〜17:00準備中、受付終了20:00、閉店20:30",
         "closed": "毎週月・火曜、お盆・年末年始等（祝日の場合は別日に変更）",
         "officialUrl": "http://www.kouzanrou.com/index.html",
+        "gmapQuery": "江山楼 長崎新地中華街",
         "sourceUrl": "http://www.kouzanrou.com/index.html",
         "checkedAt": "2026-12-13",
         "note": "店舗公式営業案内（2026-12-09更新）で確認。繁忙期は特上のみ提供の場合あり"
@@ -14369,6 +14426,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:30〜17:00",
         "closed": "定休日なし（2025年11月より水曜定休を廃止。年末年始等は要確認）",
         "officialUrl": "https://www.fukusaya.co.jp/sp/store/kyushu.html?stamp=1675258271757",
+        "gmapQuery": "福砂屋 本店 長崎 船大工町",
         "sourceUrl": "https://www.fukusaya.co.jp/news/2025/10/24/%e3%80%90%e5%ba%97%e8%88%97%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b%e3%80%91%e9%95%b7%e5%b4%8e%e6%9c%ac%e5%ba%97%e3%81%ae%e5%ae%9a%e4%bc%91%e6%97%a5%e5%bb%83%e6%ad%a2%e3%81%ae%e3%81%94%e6%a1%88/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。思案橋・新地中華街方面から寄れる位置"
@@ -14387,6 +14445,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜19:00",
         "closed": "原則として無休",
         "officialUrl": "https://marubu.com/shop/",
+        "gmapQuery": "倉敷うどん ぶっかけ庵 ふるいち",
         "sourceUrl": "https://marubu.com/shop/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式店舗紹介で確認"
@@ -14405,6 +14464,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜17:00（イートインL.O.閉店60分前、テイクアウトL.O.閉店30分前）",
         "closed": "不定休",
         "officialUrl": "https://www.kurashikimomoko.jp/shop/",
+        "gmapQuery": "くらしき桃子 倉敷本店",
         "sourceUrl": "https://www.kurashikimomoko.jp/shop/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式店舗案内で確認。季節により時間変更の可能性は要確認"
@@ -14423,6 +14483,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "昼11:00〜15:00／夜17:00〜20:00（L.O.19:30）",
         "closed": "無休（西武秋田店休館日を除く）",
         "officialUrl": "https://www.sato-yoske.co.jp/shop/akita/",
+        "gmapQuery": "佐藤養助 秋田店",
         "sourceUrl": "https://www.sato-yoske.co.jp/shop/akita/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式。秋田駅前で中心部行程から寄れる"
@@ -14441,6 +14502,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "8:00〜20:00（トピコ館内営業時間により変動あり）",
         "closed": "年中無休",
         "officialUrl": "https://shop.eitaro.net/user_data/shop.php",
+        "gmapQuery": "菓子舗榮太楼 秋田駅トピコ店",
         "sourceUrl": "https://shop.eitaro.net/user_data/shop.php",
         "checkedAt": "2026-12-13",
         "note": "店舗公式直営店案内で確認。解散地点の秋田駅で寄れる"
@@ -14459,6 +14521,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:30〜21:30（L.O.21:00）※ピアBandai公式は10:30〜21:00表記で要確認",
         "closed": "毎週水曜日（祭日の場合は翌日とする表記あり）",
         "officialUrl": "https://sado-benkei.com/pier-bandai/",
+        "gmapQuery": "佐渡廻転寿司 弁慶 ピア万代店 新潟",
         "sourceUrl": "https://www.bandai-nigiwai.jp/shop/66/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式とピアBandai公式で確認。閉店時刻の表記差は要確認"
@@ -14477,6 +14540,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:00〜18:00、土日祝8:00〜17:00（L.O.閉店30分前）",
         "closed": "火曜日",
         "officialUrl": "https://etoileniigata.com/",
+        "gmapQuery": "Etoile plus 新潟市古町",
         "sourceUrl": "https://etoileniigata.com/",
         "checkedAt": "2026-12-21",
         "note": "店舗公式2026-12-21確認で閉店を訂正（旧表記19:00は古町公式ガイド由来で不一致。正は9:00〜18:00・土日祝8:00〜17:00、火曜定休、L.O.閉店30分前）。メニュー価格とモーニング平日9:00〜11:00・土日祝8:00〜11:00も同公式で確認。行程の古町枠15:20〜16:20は平日L.O.17:30・土日祝L.O.16:30とも内側だが土日祝は余裕10分のためカフェ先行、遅延時は散策短縮。火曜は定休"
@@ -14495,6 +14559,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "レストラン10:00〜15:00（L.O.15:00）",
         "closed": "店休日なし（年中無休）",
         "officialUrl": "https://www.miyakoh.co.jp/shop/direct/aoshimaya.html",
+        "gmapQuery": "青島屋 レストラン 宮崎市青島",
         "sourceUrl": "https://www.miyakoh.co.jp/shop/direct/aoshimaya.html",
         "checkedAt": "2026-12-13",
         "note": "運営会社（宮崎交通）公式で確認。昼食を青島側に寄せる場合の候補"
@@ -14513,6 +14578,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜17:00（L.O.16:30）",
         "closed": "毎週火・水曜日（フラワーショー期間を除く）",
         "officialUrl": "https://mppf.or.jp/aoshima/cafe/",
+        "gmapQuery": "パラボラチョカフェ 宮交ボタニックガーデン青島",
         "sourceUrl": "https://mppf.or.jp/aoshima/cafe/",
         "checkedAt": "2026-12-13",
         "note": "現行未確認（留保維持）。時間・定休日は施設公式カフェページの旧取得分に基づくが、2026-12-21の実ブラウザ確認はタイムアウトで到達できず現行を確認できていない。checkedAtは更新せず、出発前に公式で要再確認。二次情報には定休日の食い違いがあるため二次で上書きしない"
@@ -14531,6 +14597,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜16:00（L.O.15:30）",
         "closed": "月曜日・第2第4火曜日",
         "officialUrl": "https://www.shojiya.jp/honten/",
+        "gmapQuery": "そば処 庄司屋 本店 山形市",
         "sourceUrl": "https://www.visityamagata.jp/spot-yamagata-sobadokoro-shojiyahonten/",
         "checkedAt": "2026-12-13",
         "note": "公式サイトURLと営業情報は山形観光公式掲載で確認。店舗公式での最新は要確認"
@@ -14549,6 +14616,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:30〜16:00（冬期間12月〜翌3月は11:00〜15:00）",
         "closed": "不定休",
         "officialUrl": "https://www.mitoya-yamadera.jp/",
+        "gmapQuery": "美登屋 山寺 山形",
         "sourceUrl": "https://www.mitoya-yamadera.jp/kankou",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で確認"
@@ -14567,6 +14635,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜17:00（L.O.16:30、季節により異なる。毎月末日は11:00〜15:00）",
         "closed": "年中無休（公的観光掲載。公式店舗ページに定休日表記は要確認）",
         "officialUrl": "https://okageyokocho.com/tenpo/sushikyu/",
+        "gmapQuery": "すし久 おかげ横丁 伊勢",
         "sourceUrl": "https://okageyokocho.com/tenpo/sushikyu/",
         "checkedAt": "2026-12-13",
         "note": "おかげ横丁公式店舗ページで確認"
@@ -14579,6 +14648,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "5:00〜17:00（繁忙期は時間変更あり）",
         "closed": "無休",
         "officialUrl": "https://www.akafuku.co.jp/store/2992/",
+        "gmapQuery": "赤福 本店 伊勢",
         "sourceUrl": "https://www.akafuku.co.jp/store/2992/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で確認"
@@ -14597,6 +14667,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜16:00（L.O.15:30、無くなり次第終了）",
         "closed": "毎週火曜・第3月曜（祝日の場合は営業する場合あり）",
         "officialUrl": "https://asogotoya.jp/access.html",
+        "gmapQuery": "ごとう屋 門前町店 阿蘇",
         "sourceUrl": "https://asogotoya.jp/access.html",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で確認"
@@ -14615,6 +14686,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "要確認（観光協会公式掲載は9:00〜20:00、他掲載と差があるため最新は要確認）",
         "closed": "水曜日（観光協会公式掲載）",
         "officialUrl": "https://www.asocity-kanko.jp/gourmet/tanoya/",
+        "gmapQuery": "阿蘇お菓子工房 たのや 門前町",
         "sourceUrl": "https://www.asocity-kanko.jp/gourmet/tanoya/",
         "checkedAt": "2026-12-13",
         "note": "阿蘇市観光協会公式掲載で確認。店舗公式サイトは未確認のため公式リンクは観光協会公式とした。営業時間は要確認"
@@ -14633,6 +14705,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜19:30（冬季11:30開始との記載あり・要確認）",
         "closed": "要確認（定休日なし／火曜日等、出典間で不一致）",
         "officialUrl": "https://www.digitalmuseum.pref.tochigi.lg.jp/museweb/detail?cls=collect3a&pkey=1418155",
+        "gmapQuery": "明治の館 日光",
         "sourceUrl": "https://www.digitalmuseum.pref.tochigi.lg.jp/museweb/detail?cls=collect3a&pkey=1418155",
         "checkedAt": "2026-12-13",
         "note": "栃木県公式デジタルミュージアムで建物・所在地・現況を確認。店舗公式サイト本文は直接確認できず営業時間・定休日は二次一致・要確認。昼は予約不可・混雑時は待ち時間ありとされるため昼食75分枠は余裕を持つ。湯波料理希望時は別店へ差し替え"
@@ -14651,6 +14724,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜17:00（季節により延長あり、イートイン16:30までとされる）",
         "closed": "不定休（詳細は店舗公式Instagramで確認とされる）",
         "officialUrl": "http://nikko-pudding.jp/",
+        "gmapQuery": "日光ぷりん亭 本店",
         "sourceUrl": "https://area.jaf.or.jp/area/2026/11/kanto/tochigi/special-benefits/Nikko-pudding-20260924",
         "checkedAt": "2026-12-13",
         "note": "JAF掲載（2026-11-24掲載）で営業時間・不定休を確認、公式HPは同掲載の関連リンク先ドメイン。店舗公式本文の直接確認は未完了のため住所表記の不一致を含め要確認"
@@ -14669,6 +14743,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜17:00",
         "closed": "店舗公式カレンダーで確認（要確認）",
         "officialUrl": "https://takayama-kotteushi.jp/",
+        "gmapQuery": "飛騨こって牛 高山 上三之町",
         "sourceUrl": "https://takayama-kotteushi.jp/",
         "checkedAt": "2026-12-20",
         "note": "店舗公式で住所・営業時間・価格を確認。予約不可・観光シーズンは行列の場合ありと公式記載。食べ歩き形式のため昼食を前倒し・短縮する修正行程にも適合"
@@ -14687,6 +14762,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜16:00（公式）",
         "closed": "不定休（公式）",
         "officialUrl": "https://www.maruden-ikedaya.com/",
+        "gmapQuery": "いっぷく処あけぼのや 高山",
         "sourceUrl": "https://www.maruden-ikedaya.com/",
         "checkedAt": "2026-12-20",
         "note": "まるでん池田屋公式本文で直営店の住所・10:00〜16:00・不定休を確認（2026-12-20）。専用駐車場なし（公式）。16:00閉店のため午後の立ち寄りは早めに"
@@ -14705,6 +14781,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜16:00とされる（売り切れ次第終了、閉店時刻は出典間で不一致・要確認）",
         "closed": "水曜日とされる（要確認）",
         "officialUrl": "https://arakiya-izumo.com/",
+        "gmapQuery": "出雲そば 荒木屋",
         "sourceUrl": "https://arakiya-izumo.com/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で割子そば価格・立地を確認。営業時間・定休日は公式本文で直接確認できず二次一致・要確認。水曜定休の場合は代替店が必要"
@@ -14723,6 +14800,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:00〜17:00〜18:00等とされる（出典間で不一致・要確認）",
         "closed": "要確認",
         "officialUrl": "https://www.sakaneya.jp/",
+        "gmapQuery": "坂根屋 ご縁横丁店 出雲大社",
         "sourceUrl": "https://www.sakaneya.jp/",
         "checkedAt": "2026-12-13",
         "note": "会社公式で出雲ぜんざい・宿禰餅と神門通り店の存在を確認。対象店舗の営業時間・定休日は公式本文で直接確認できず二次一致・要確認"
@@ -14741,6 +14819,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "要確認（公式営業時間を直接確認できず）",
         "closed": "要確認",
         "officialUrl": "https://newsdig.tbs.co.jp/articles/itv/1281240?display=1",
+        "gmapQuery": "内子いなりや×ストライク軒 内子町",
         "sourceUrl": "https://newsdig.tbs.co.jp/articles/itv/1281240?display=1",
         "checkedAt": "2026-12-13",
         "note": "候補店。店舗公式URLは未確定のため報道記事を出典として掲載（公式ではない）。昼食枠11:40に開いている前提にせず、来店前に店舗SNS等で確認する。確認できない日・休業日は、公式営業時間11時〜15時を確認済みの下芳我邸（水曜定休）等を使う"
@@ -14753,6 +14832,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11時〜15時 通年（店舗公式）",
         "closed": "水曜日（水曜日祝日の場合は翌日が休み。詳細は店舗へ確認、店舗公式）",
         "officialUrl": "http://www.shimohagatei.com/",
+        "gmapQuery": "下芳我邸 内子町",
         "sourceUrl": "http://www.shimohagatei.com/",
         "checkedAt": "2026-12-18",
         "note": "昼食枠11:40〜12:40は公式営業時間11時〜15時の範囲内。ただし水曜定休（祝日の場合は翌日）のため、水曜実施時はこの店を前提にせず、火曜定休を公式確認済みの内子フレッシュパークからり レストラン等を使う。予約要否・売り切れ・臨時休業は公式本文で未確認。最新は公式サイトで確認"
@@ -14765,6 +14845,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11時〜15時（ラストオーダー14時半。公式お知らせ、更新日2026.01.04）",
         "closed": "火曜日（都合により変更することがあるため要問い合わせ、公式お知らせ）",
         "officialUrl": "https://karari.jp/info/374/",
+        "gmapQuery": "内子フレッシュパークからり レストラン",
         "sourceUrl": "https://karari.jp/info/374/",
         "checkedAt": "2026-12-18",
         "note": "水曜の昼食枠11:40〜12:40は公式営業時間11時〜15時の範囲内（定休日は火曜日）。ただし公式お知らせの更新日は2026.01.04で『都合により変更することがございます』とあるため実施前に要確認。町並みから店舗、店舗から内子駅への徒歩時間は未確認のため、水曜実施時は散策を短縮し列車時刻から逆算する前提で、移動込みで収まるか要確認"
@@ -14783,6 +14864,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "8:30〜19:00（売り切れ次第終了）とされる（要確認）",
         "closed": "不定休とされる（要確認）",
         "officialUrl": "https://hiranoya-shigure.com/",
+        "gmapQuery": "ひらのや製造本舗 大洲市",
         "sourceUrl": "https://hiranoya-shigure.com/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式サイトの存在を確認。営業時間・定休日は公式本文で直接確認できず二次一致・要確認。16:00台の立ち寄りは売り切れに注意"
@@ -14801,6 +14883,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "11:00〜22:00（日曜・連休最終日は21:00まで）とされる（要確認）",
         "closed": "要確認（無休とされる出典あり）",
         "officialUrl": "https://www.kosaku.co.jp/",
+        "gmapQuery": "甲州ほうとう小作 甲府北口駅前店",
         "sourceUrl": "https://www.kosaku.co.jp/",
         "checkedAt": "2026-12-20",
         "note": "会社公式サイトを確認。対象店舗の営業時間・定休日は公式本文で直接確認できず二次一致・要確認。昼食11:40開始と整合"
@@ -14819,6 +14902,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "10:00〜17:00（季節により変更あり。甲州夢小路公式）",
         "closed": "年中無休（甲州夢小路公式）",
         "officialUrl": "https://www.kikyouya.co.jp",
+        "gmapQuery": "黒蜜庵きなこ亭 甲州夢小路 甲府",
         "sourceUrl": "http://koshuyumekouji.com/shop/build_D2_01.html",
         "checkedAt": "2026-12-21",
         "note": "設計候補の桔梗屋甲府本館（青沼、9:00〜18:00とされる）は甲州夢小路から離れるため、行程内の夢小路にある桔梗屋運営店へ差し替え。営業時間10:00〜17:00（季節により変更あり）・年中無休・支払い現金/カード/QRは甲州夢小路公式店舗ページで2026-12-21直接確認（二次留保解消。公式も変更の可能性と店舗SNSでの最新確認を案内）。14:10開始の滞在と整合"
@@ -14837,6 +14921,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:30〜17:00（食事は11:00から）とされる（要確認）",
         "closed": "不定休とされる（要確認）",
         "officialUrl": "https://www.gomatohu.com/company.html",
+        "gmapQuery": "角濱ごまとうふ総本舗 大門店 高野山",
         "sourceUrl": "https://www.gomatohu.com/company.html",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で本店8:00〜17:00・定休日年末年始、飲食店は不定休と確認。飲食大門店の食事開始時刻は二次一致・要確認。昼食12:10開始と整合。冬季の時間差異は要確認"
@@ -14855,6 +14940,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:00〜17:00（売り切れ次第終了）とされる（要確認）",
         "closed": "月曜・年末年始とされる出典と火曜休業とする出典があり不一致・要確認",
         "officialUrl": "https://www.navitime.co.jp/category/02/30344005000/",
+        "gmapQuery": "麩善 本店 高野山",
         "sourceUrl": "https://www.navitime.co.jp/category/02/30344005000/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式URLは未確定のため二次掲載を出典として掲載（公式ではない）。定休日は出典間で不一致のため来店前に要確認。売り切れ次第終了とされるため13:25枠では早めの立ち寄りが安全"
@@ -14873,6 +14959,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "昼11:00〜14:30（L.O.14:00）、夜は金・土曜のみ16:30〜20:00（公式）",
         "closed": "月曜日（祝日の場合は火曜日、公式）",
         "officialUrl": "https://www.isami-aizu.com/",
+        "gmapQuery": "いさみ食堂 会津若松市",
         "sourceUrl": "https://www.isami-aizu.com/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で営業時間・休業日を確認。昼食12:15枠と整合するが七日町からの移動は要確認。月曜実施時は代替店を用意する"
@@ -14891,6 +14978,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "9:30〜17:00（公式店舗案内）",
         "closed": "要確認（公式店舗案内に定休日の表記なし）",
         "officialUrl": "https://www.taroan.co.jp/",
+        "gmapQuery": "太郎庵 七日町菓房 会津若松",
         "sourceUrl": "https://www.taroan.co.jp/shop/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式の店舗案内で七日町菓房の営業時間を確認。定休日・年末年始の変更は来店前に要確認"
@@ -14909,6 +14997,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "平日11:30〜14:30／17:30〜21:00、土日祝11:00〜14:30／17:00〜21:00（最終受付は閉店30分前、公式）",
         "closed": "なし（公式）",
         "officialUrl": "https://www.okonomi.co.jp/hatchobori.html",
+        "gmapQuery": "みっちゃん総本店 八丁堀 広島",
         "sourceUrl": "https://www.okonomi.co.jp/hatchobori.html",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で住所・営業時間・定休日を確認。昼食11:45枠と整合。公式は最新営業時間の確認を案内しており混雑・移動時間は要確認"
@@ -14927,6 +15016,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "要確認（公式サイトで宮島本店の営業時間を直接確認できず。二次情報では9:00〜18:00とされる）",
         "closed": "要確認",
         "officialUrl": "https://momiji-yamadaya.co.jp/",
+        "gmapQuery": "やまだ屋 宮島本店",
         "sourceUrl": "https://momiji-yamadaya.co.jp/",
         "checkedAt": "2026-12-20",
         "note": "店舗公式トップを2026-12-13再確認したが宮島本店の営業時間・定休日の表記は確認できず要確認継続（二次情報9:00〜18:00・年中無休は断定しない）。表参道散策16:25枠での立ち寄りを想定し、来店前に店舗へ確認案内"
@@ -14945,6 +15035,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "営業8:30〜17:30（A館）／9:00〜17:00（B館）、開校時間9:00〜15:00（公式）",
         "closed": "要確認（公式ページで定休日の表記を確認できず）",
         "officialUrl": "https://www.nakanoya.net/nakanoudon/",
+        "gmapQuery": "中野うどん学校 琴平校",
         "sourceUrl": "https://www.nakanoya.net/nakanoudon/",
         "checkedAt": "2026-12-21",
         "note": "店舗公式（琴平校ページ）で営業時間・開校時間9:00〜15:00・体験料金1名1,760円（税込）・2名以上の予約受付（1名は1,980円で可能な場合あり）・実食可を再確認。要予約で12:30枠と整合。定休日・空き枠は予約時に要確認"
@@ -14963,6 +15054,7 @@ const DAY_ROUTE_SHOPS = [
         "hours": "8:30〜17:00（公式）",
         "closed": "要確認（公式に各店舗定休日のお知らせがあり来店前に要確認）",
         "officialUrl": "https://kyuman.co.jp/",
+        "gmapQuery": "灸まん本舗 石段や 琴平",
         "sourceUrl": "https://kyuman.co.jp/",
         "checkedAt": "2026-12-13",
         "note": "店舗公式で参道・石段途中の所在地、灸まん、営業時間を確認。対象店舗の定休日は公式お知らせで要確認"
@@ -14974,246 +15066,246 @@ const DAY_ROUTE_SHOPS = [
     routeId: "day-tottori-sakyu-sandmuseum-hakuto",
     spotName: "昼食（鳥取砂丘会館レストラン、海鮮丼等）",
     shops: [
-      { name: "鳥取砂丘会館レストラン", category: "食事・海鮮丼", area: "鳥取砂丘入口そば（鳥取市福部町湯山2164、公式）", specialty: "海鮮丼2,800円、鳥取和牛カルビ丼1,850円、鳥取牛骨ラーメン1,200円（公式メニュー）", hours: "11:00〜14:30（公式）", closed: "年中無休（公式。雪等で短縮の場合あり）", officialUrl: "https://sakyu.gr.jp/pages/foodmenu", sourceUrl: "https://sakyu.gr.jp/pages/foodmenu", checkedAt: "2026-12-13", note: "店舗公式で営業時間・メニュー・価格を確認。並び順は行程順でランキングではない" },
-      { name: "タカハマカフェ（鳥取砂丘会館）", category: "スイーツ・梨ソフトクリーム", area: "鳥取砂丘会館内（公式）", specialty: "梨ソフトクリーム500円（ミニ350円）、砂丘サンデー750円、二十世紀梨ジュース600円（公式メニュー）", hours: "10:00〜17:00（LO 16:30、公式）", closed: "年中無休（公式。雪等で短縮の場合あり）", officialUrl: "https://sakyu.gr.jp/pages/foodmenu", sourceUrl: "https://sakyu.gr.jp/pages/foodmenu", checkedAt: "2026-12-13", note: "昼食後のスイーツ休憩候補。提供状況は来店前に公式で要確認" },
+      { name: "鳥取砂丘会館レストラン", category: "食事・海鮮丼", area: "鳥取砂丘入口そば（鳥取市福部町湯山2164、公式）", specialty: "海鮮丼2,800円、鳥取和牛カルビ丼1,850円、鳥取牛骨ラーメン1,200円（公式メニュー）", hours: "11:00〜14:30（公式）", closed: "年中無休（公式。雪等で短縮の場合あり）", officialUrl: "https://sakyu.gr.jp/pages/foodmenu", gmapQuery: "鳥取砂丘会館 レストラン", sourceUrl: "https://sakyu.gr.jp/pages/foodmenu", checkedAt: "2026-12-13", note: "店舗公式で営業時間・メニュー・価格を確認。並び順は行程順でランキングではない" },
+      { name: "タカハマカフェ（鳥取砂丘会館）", category: "スイーツ・梨ソフトクリーム", area: "鳥取砂丘会館内（公式）", specialty: "梨ソフトクリーム500円（ミニ350円）、砂丘サンデー750円、二十世紀梨ジュース600円（公式メニュー）", hours: "10:00〜17:00（LO 16:30、公式）", closed: "年中無休（公式。雪等で短縮の場合あり）", officialUrl: "https://sakyu.gr.jp/pages/foodmenu", gmapQuery: "タカハマカフェ 鳥取砂丘", sourceUrl: "https://sakyu.gr.jp/pages/foodmenu", checkedAt: "2026-12-13", note: "昼食後のスイーツ休憩候補。提供状況は来店前に公式で要確認" },
     ],
   },
   {
     routeId: "day-naruto-uzushio-otsuka-museum",
     spotName: "昼食（館内カフェ・ド・ジヴェルニー、鯛炙り丼等）",
     shops: [
-      { name: "カフェ・ド・ジヴェルニー（大塚国際美術館B2F）", category: "食事・鯛炙り丼", area: "大塚国際美術館地下2階（公式）", specialty: "鯛炙り丼1,600円（15:00まで）、ヴィーナスカレー1,600円（公式）", hours: "10:30〜16:00（公式）", closed: "美術館休館日（月曜等）に準ずる見込み・要確認", officialUrl: "https://o-museum.or.jp/pages/26/", sourceUrl: "https://o-museum.or.jp/pages/26/", checkedAt: "2026-12-20", note: "入館者向け施設のため美術館入館が前提。予約不可（公式）" },
+      { name: "カフェ・ド・ジヴェルニー（大塚国際美術館B2F）", category: "食事・鯛炙り丼", area: "大塚国際美術館地下2階（公式）", specialty: "鯛炙り丼1,600円（15:00まで）、ヴィーナスカレー1,600円（公式）", hours: "10:30〜16:00（公式）", closed: "美術館休館日（月曜等）に準ずる見込み・要確認", officialUrl: "https://o-museum.or.jp/pages/26/", gmapQuery: "カフェ・ド・ジヴェルニー 大塚国際美術館", sourceUrl: "https://o-museum.or.jp/pages/26/", checkedAt: "2026-12-20", note: "入館者向け施設のため美術館入館が前提。予約不可（公式）" },
     ],
   },
   {
     routeId: "day-naruto-uzushio-otsuka-museum",
     spotName: "鳴門公園展望・スイーツ休憩（アオアヲ ナルト リゾート方面）",
     shops: [
-      { name: "テラスカフェ オーゲ（アオアヲ ナルト リゾート）", category: "スイーツ・カフェ", area: "アオアヲ ナルト リゾート1階（鳴門公園からバス・徒歩圏、移動時間は要確認）", specialty: "鳴門金時タルト700円（10:00〜、売り切れ次第終了）、鳴門鯛カツバーガー2,400円（1日限定10個）。鳴門金時パフェは現行公式ページに記載なし", hours: "10:00〜22:00（ドリンク10:00〜22:00、スイーツ10:00〜21:30、フード ランチ11:00〜15:00・ディナー17:00〜21:00、スナック21:00〜22:00）", closed: "公式ページに定休日の明記なし・要確認", officialUrl: "https://www.aoawo-naruto.com/publics/index/156/", sourceUrl: "https://www.aoawo-naruto.com/publics/index/156/", checkedAt: "2026-12-21", note: "ホテル公式ページで2026-12-21直接確認（旧URLはハイフンなしの綴り違いで到達不可だった）。スイーツ＆ドリンクメニュー表は公式で準備中表示" },
+      { name: "テラスカフェ オーゲ（アオアヲ ナルト リゾート）", category: "スイーツ・カフェ", area: "アオアヲ ナルト リゾート1階（鳴門公園からバス・徒歩圏、移動時間は要確認）", specialty: "鳴門金時タルト700円（10:00〜、売り切れ次第終了）、鳴門鯛カツバーガー2,400円（1日限定10個）。鳴門金時パフェは現行公式ページに記載なし", hours: "10:00〜22:00（ドリンク10:00〜22:00、スイーツ10:00〜21:30、フード ランチ11:00〜15:00・ディナー17:00〜21:00、スナック21:00〜22:00）", closed: "公式ページに定休日の明記なし・要確認", officialUrl: "https://www.aoawo-naruto.com/publics/index/156/", gmapQuery: "テラスカフェ オーゲ アオアヲ ナルト リゾート", sourceUrl: "https://www.aoawo-naruto.com/publics/index/156/", checkedAt: "2026-12-21", note: "ホテル公式ページで2026-12-21直接確認（旧URLはハイフンなしの綴り違いで到達不可だった）。スイーツ＆ドリンクメニュー表は公式で準備中表示" },
     ],
   },
   {
     routeId: "day-arita-porcelain-town-museum",
     spotName: "昼食（ギャラリー有田、ごどうふ膳等）",
     shops: [
-      { name: "ギャラリー有田", category: "食事・ごどうふ膳", area: "有田町本町乙3057（有田駅周辺、公式）", specialty: "地元食材の食事とスイーツ・ドリンク、有田焼コーヒーカップ2,500客以上に囲まれた店内（公式）。個別メニュー・価格は要確認", hours: "11:00〜17:00（公式）", closed: "不定休（公式）", officialUrl: "https://gallery-arita.co.jp/", sourceUrl: "https://gallery-arita.co.jp/", checkedAt: "2026-12-20", note: "店舗公式で営業時間・定休日を確認。不定休のため来店前に要確認" },
+      { name: "ギャラリー有田", category: "食事・ごどうふ膳", area: "有田町本町乙3057（有田駅周辺、公式）", specialty: "地元食材の食事とスイーツ・ドリンク、有田焼コーヒーカップ2,500客以上に囲まれた店内（公式）。個別メニュー・価格は要確認", hours: "11:00〜17:00（公式）", closed: "不定休（公式）", officialUrl: "https://gallery-arita.co.jp/", gmapQuery: "ギャラリー有田 佐賀県有田町", sourceUrl: "https://gallery-arita.co.jp/", checkedAt: "2026-12-20", note: "店舗公式で営業時間・定休日を確認。不定休のため来店前に要確認" },
     ],
   },
   {
     routeId: "day-arita-porcelain-town-museum",
     spotName: "佐賀県立九州陶磁文化館",
     shops: [
-      { name: "CAFE USEUM ARITA（九州陶磁文化館3F）", category: "スイーツ・有田ごどうふ和風パフェ", area: "九州陶磁文化館3階（公式）", specialty: "有田焼の器で提供するヴィーガン料理とスイーツ、菊ねりクッキー（公式）。有田ごどうふ和風パフェは運営会社発表資料で確認、現在の提供・価格は要確認", hours: "9:30〜17:00（公式サイト表示）", closed: "月曜日（公式サイト表示。祝日の場合は要確認）", officialUrl: "https://cafe-useumarita.jp/", sourceUrl: "https://cafe-useumarita.jp/", checkedAt: "2026-12-13", note: "美術館見学と合わせたスイーツ休憩候補。メニューは季節で変わるため要確認" },
+      { name: "CAFE USEUM ARITA（九州陶磁文化館3F）", category: "スイーツ・有田ごどうふ和風パフェ", area: "九州陶磁文化館3階（公式）", specialty: "有田焼の器で提供するヴィーガン料理とスイーツ、菊ねりクッキー（公式）。有田ごどうふ和風パフェは運営会社発表資料で確認、現在の提供・価格は要確認", hours: "9:30〜17:00（公式サイト表示）", closed: "月曜日（公式サイト表示。祝日の場合は要確認）", officialUrl: "https://cafe-useumarita.jp/", gmapQuery: "CAFE USEUM ARITA 九州陶磁文化館", sourceUrl: "https://cafe-useumarita.jp/", checkedAt: "2026-12-13", note: "美術館見学と合わせたスイーツ休憩候補。メニューは季節で変わるため要確認" },
     ],
   },
   {
     routeId: "day-hagi-castletown-shoin",
     spotName: "昼食（城下町周辺、萩暦等）",
     shops: [
-      { name: "萩暦（萩・明倫学舎内）", category: "食事・地元食材ランチ", area: "萩・明倫学舎内（公式）", specialty: "地元食材のランチとされる（二次情報）。個別メニュー・価格は要確認。城下町・指月公園からの移動時間は要確認", hours: "11:00〜15:00とされる（二次情報・要確認）。施設は9:00〜17:00（公式）", closed: "火曜・第3月曜とされる（二次情報・要確認）", officialUrl: "https://hagimeirin.jp/", sourceUrl: "https://hagimeirin.jp/", checkedAt: "2026-12-20", note: "施設公式で開館時間のみ確認。店舗の営業時間・定休日は公式本文で直接確認できず来店前に要確認" },
+      { name: "萩暦（萩・明倫学舎内）", category: "食事・地元食材ランチ", area: "萩・明倫学舎内（公式）", specialty: "地元食材のランチとされる（二次情報）。個別メニュー・価格は要確認。城下町・指月公園からの移動時間は要確認", hours: "11:00〜15:00とされる（二次情報・要確認）。施設は9:00〜17:00（公式）", closed: "火曜・第3月曜とされる（二次情報・要確認）", officialUrl: "https://hagimeirin.jp/", gmapQuery: "萩暦 萩・明倫学舎", sourceUrl: "https://hagimeirin.jp/", checkedAt: "2026-12-20", note: "施設公式で開館時間のみ確認。店舗の営業時間・定休日は公式本文で直接確認できず来店前に要確認" },
     ],
   },
   {
     routeId: "day-hagi-castletown-shoin",
     spotName: "夏みかんスイーツ休憩（松陰食堂等）",
     shops: [
-      { name: "松陰食堂（松陰神社境内）", category: "スイーツ・夏みかんソフト", area: "松陰神社境内（萩市観光協会チラシ）", specialty: "夏みかんソフト400円（観光協会チラシ2025-06掲載）。現在の価格・提供状況は要確認", hours: "10:00〜16:00（観光協会チラシ2025-06・現行要確認）", closed: "水曜（観光協会チラシ2025-06・現行要確認）", officialUrl: "https://www.hagishi.com/wp/wp-content/uploads/2024/06/%E5%A4%8F%E3%81%BF%E3%81%8B%E3%82%93%E3%82%BD%E3%83%95%E3%83%88%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%81%E3%83%A9%E3%82%B7202506.pdf", sourceUrl: "https://www.hagishi.com/wp/wp-content/uploads/2024/06/%E5%A4%8F%E3%81%BF%E3%81%8B%E3%82%93%E3%82%BD%E3%83%95%E3%83%88%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%81%E3%83%A9%E3%82%B7202506.pdf", checkedAt: "2026-12-13", note: "萩市観光協会公式チラシで確認。チラシは2025-06作成のため現行価格・営業時間は要確認" },
+      { name: "松陰食堂（松陰神社境内）", category: "スイーツ・夏みかんソフト", area: "松陰神社境内（萩市観光協会チラシ）", specialty: "夏みかんソフト400円（観光協会チラシ2025-06掲載）。現在の価格・提供状況は要確認", hours: "10:00〜16:00（観光協会チラシ2025-06・現行要確認）", closed: "水曜（観光協会チラシ2025-06・現行要確認）", officialUrl: "https://www.hagishi.com/wp/wp-content/uploads/2024/06/%E5%A4%8F%E3%81%BF%E3%81%8B%E3%82%93%E3%82%BD%E3%83%95%E3%83%88%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%81%E3%83%A9%E3%82%B7202506.pdf", gmapQuery: "松陰食堂 松陰神社 萩", sourceUrl: "https://www.hagishi.com/wp/wp-content/uploads/2024/06/%E5%A4%8F%E3%81%BF%E3%81%8B%E3%82%93%E3%82%BD%E3%83%95%E3%83%88%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%81%E3%83%A9%E3%82%B7202506.pdf", checkedAt: "2026-12-13", note: "萩市観光協会公式チラシで確認。チラシは2025-06作成のため現行価格・営業時間は要確認" },
     ],
   },
   {
     routeId: "day-iya-kazurabashi-oboke",
     spotName: "昼食（祖谷そば・でこまわし）",
     shops: [
-      { name: "かずら橋亭（かずら橋夢舞台内）", category: "食事・祖谷そば", area: "かずら橋夢舞台内（徳島県公式施設案内）", specialty: "祖谷そば等とされる（二次情報）。個別メニュー・価格は要確認", hours: "11:00〜15:00とされる（二次情報・要確認）。夢舞台施設は9:00〜18:00、12〜3月9:00〜17:00（徳島県公式）", closed: "冬季に休業の場合ありとされる（二次情報・要確認）", officialUrl: "https://maps.pref.tokushima.lg.jp/ud/search/facility_136.html", sourceUrl: "https://maps.pref.tokushima.lg.jp/ud/search/facility_136.html", checkedAt: "2026-12-13", note: "県公式は施設案内で、店舗の営業時間・定休日は公式本文で直接確認できず来店前に要確認" },
+      { name: "かずら橋亭（かずら橋夢舞台内）", category: "食事・祖谷そば", area: "かずら橋夢舞台内（徳島県公式施設案内）", specialty: "祖谷そば等とされる（二次情報）。個別メニュー・価格は要確認", hours: "11:00〜15:00とされる（二次情報・要確認）。夢舞台施設は9:00〜18:00、12〜3月9:00〜17:00（徳島県公式）", closed: "冬季に休業の場合ありとされる（二次情報・要確認）", officialUrl: "https://maps.pref.tokushima.lg.jp/ud/search/facility_136.html", gmapQuery: "かずら橋亭 祖谷", sourceUrl: "https://maps.pref.tokushima.lg.jp/ud/search/facility_136.html", checkedAt: "2026-12-13", note: "県公式は施設案内で、店舗の営業時間・定休日は公式本文で直接確認できず来店前に要確認" },
     ],
   },
   {
     routeId: "day-iya-kazurabashi-oboke",
     spotName: "でこまわし・軽食、土産・予備",
     shops: [
-      { name: "祖谷美人（でこまわし）", category: "スイーツ・軽食（でこまわし）", area: "祖谷渓谷沿い（公式）。かずら橋から車で約5分（公式）", specialty: "でこまわし等の郷土料理、祖谷そば（公式メニュー例）。価格は要確認。かずら橋・夢舞台からの徒歩・バス移動は要確認", hours: "8:00〜17:00（公式）", closed: "定休日なし（公式）", officialUrl: "https://iyabijin.jp/", sourceUrl: "https://iyabijin.jp/", checkedAt: "2026-12-20", note: "店舗公式で営業時間・定休日なし・食事のみ利用可を確認。夢舞台からの移動手段は要確認" },
+      { name: "祖谷美人（でこまわし）", category: "スイーツ・軽食（でこまわし）", area: "祖谷渓谷沿い（公式）。かずら橋から車で約5分（公式）", specialty: "でこまわし等の郷土料理、祖谷そば（公式メニュー例）。価格は要確認。かずら橋・夢舞台からの徒歩・バス移動は要確認", hours: "8:00〜17:00（公式）", closed: "定休日なし（公式）", officialUrl: "https://iyabijin.jp/", gmapQuery: "祖谷美人 でこまわし", sourceUrl: "https://iyabijin.jp/", checkedAt: "2026-12-20", note: "店舗公式で営業時間・定休日なし・食事のみ利用可を確認。夢舞台からの移動手段は要確認" },
     ],
   },
   {
     routeId: "day-hirosaki-castle-neputa-apple",
     spotName: "藤田記念庭園・大正浪漫喫茶室",
     shops: [
-      { name: "大正浪漫喫茶室", category: "スイーツ・アップルパイ", area: "藤田記念庭園洋館内（弘前市観光情報サイト公式）", specialty: "市内各店のアップルパイ（数量限定、テイクアウト可）。個別価格は要確認", hours: "9:30〜16:30（弘前市観光情報サイト公式）。60分制、混雑時は16:00のラストオーダー前に受付終了の場合あり", closed: "年中無休（弘前市観光情報サイト公式）", officialUrl: "https://www.hirosaki-kanko.or.jp/edit.html?id=taishoroman_cafe", sourceUrl: "https://www.hirosaki-kanko.or.jp/edit.html?id=taishoroman_cafe", checkedAt: "2026-12-13", note: "設計時の9:00〜17:00表記は庭園側の時間と混同した可能性があり、喫茶室は9:30〜16:30を公式として採用" },
+      { name: "大正浪漫喫茶室", category: "スイーツ・アップルパイ", area: "藤田記念庭園洋館内（弘前市観光情報サイト公式）", specialty: "市内各店のアップルパイ（数量限定、テイクアウト可）。個別価格は要確認", hours: "9:30〜16:30（弘前市観光情報サイト公式）。60分制、混雑時は16:00のラストオーダー前に受付終了の場合あり", closed: "年中無休（弘前市観光情報サイト公式）", officialUrl: "https://www.hirosaki-kanko.or.jp/edit.html?id=taishoroman_cafe", gmapQuery: "大正浪漫喫茶室 藤田記念庭園 弘前", sourceUrl: "https://www.hirosaki-kanko.or.jp/edit.html?id=taishoroman_cafe", checkedAt: "2026-12-13", note: "設計時の9:00〜17:00表記は庭園側の時間と混同した可能性があり、喫茶室は9:30〜16:30を公式として採用" },
     ],
   },
   {
     routeId: "day-hirosaki-castle-neputa-apple",
     spotName: "昼食（津軽旨米屋等）",
     shops: [
-      { name: "津軽旨米屋（津軽藩ねぷた村内）", category: "食事・津軽の郷土食", area: "津軽藩ねぷた村内（公式）", specialty: "食事処（公式）。個別メニュー・価格は要確認", hours: "イートイン11:00〜15:00、10:00〜11:00と16:00〜17:00はドリンク・テイクアウトのみ（公式）", closed: "要確認（村内JA直売所は12月31日〜1月3日休と公式にあり、食堂の休業日は要確認）", officialUrl: "https://neputamura.com/en/viewing/", sourceUrl: "https://neputamura.com/en/viewing/", checkedAt: "2026-12-13", note: "施設公式でイートイン時間を確認。昼食枠12:40はイートイン時間内" },
+      { name: "津軽旨米屋（津軽藩ねぷた村内）", category: "食事・津軽の郷土食", area: "津軽藩ねぷた村内（公式）", specialty: "食事処（公式）。個別メニュー・価格は要確認", hours: "イートイン11:00〜15:00、10:00〜11:00と16:00〜17:00はドリンク・テイクアウトのみ（公式）", closed: "要確認（村内JA直売所は12月31日〜1月3日休と公式にあり、食堂の休業日は要確認）", officialUrl: "https://neputamura.com/en/viewing/", gmapQuery: "津軽旨米屋 津軽藩ねぷた村 弘前", sourceUrl: "https://neputamura.com/en/viewing/", checkedAt: "2026-12-13", note: "施設公式でイートイン時間を確認。昼食枠12:40はイートイン時間内" },
     ],
   },
   {
     routeId: "day-kamakura-hachimangu-hase-daibutsu",
     spotName: "小町通り街歩き・スイーツ休憩（豊島屋本店等）",
     shops: [
-      { name: "豊島屋本店", category: "スイーツ・鳩サブレー", area: "若宮大路沿い（公式店舗案内）", specialty: "鳩サブレー。価格は4枚入540円・8枚入1,220円とする二次情報で、公式価格の直接確認は未了のため要確認", hours: "9:00〜19:00（公式店舗案内）", closed: "水曜不定休、祝日は営業（公式店舗案内）", officialUrl: "https://www.hato.co.jp/shop", sourceUrl: "https://www.hato.co.jp/shop", checkedAt: "2026-12-13", note: "店舗公式で営業時間・不定休を確認。水曜は代替スイーツを用意する" },
+      { name: "豊島屋本店", category: "スイーツ・鳩サブレー", area: "若宮大路沿い（公式店舗案内）", specialty: "鳩サブレー。価格は4枚入540円・8枚入1,220円とする二次情報で、公式価格の直接確認は未了のため要確認", hours: "9:00〜19:00（公式店舗案内）", closed: "水曜不定休、祝日は営業（公式店舗案内）", officialUrl: "https://www.hato.co.jp/shop", gmapQuery: "豊島屋 本店 鎌倉 若宮大路", sourceUrl: "https://www.hato.co.jp/shop", checkedAt: "2026-12-13", note: "店舗公式で営業時間・不定休を確認。水曜は代替スイーツを用意する" },
     ],
   },
   {
     routeId: "day-kamakura-hachimangu-hase-daibutsu",
     spotName: "昼食（小町通り・駅周辺）",
     shops: [
-      { name: "魚かま本店", category: "食事・しらす丼・海鮮丼", area: "小町通り周辺（公式）", specialty: "しらす丼・海鮮丼。禁漁・不漁時は他地区のしらすを使用する旨を公式で確認。個別価格は要確認", hours: "要確認（10:40〜20:00説と11:00〜21:00説があり不一致）", closed: "要確認", officialUrl: "https://uokama.jp/", sourceUrl: "https://uokama.jp/", checkedAt: "2026-12-13", note: "店舗公式でメニュー方針のみ確認。営業時間・定休日は公式本文で直接確認できず来店前に要確認" },
+      { name: "魚かま本店", category: "食事・しらす丼・海鮮丼", area: "小町通り周辺（公式）", specialty: "しらす丼・海鮮丼。禁漁・不漁時は他地区のしらすを使用する旨を公式で確認。個別価格は要確認", hours: "要確認（10:40〜20:00説と11:00〜21:00説があり不一致）", closed: "要確認", officialUrl: "https://uokama.jp/", gmapQuery: "魚かま本店 鎌倉 小町通り", sourceUrl: "https://uokama.jp/", checkedAt: "2026-12-13", note: "店舗公式でメニュー方針のみ確認。営業時間・定休日は公式本文で直接確認できず来店前に要確認" },
     ],
   },
   {
     routeId: "day-kusatsu-yubatake-yumomi-sanyu",
     spotName: "西の河原通り食べ歩き・温泉まんじゅう休憩",
     shops: [
-      { name: "本家ちちや湯畑店", category: "スイーツ・温泉まんじゅう", area: "湯畑周辺（公式。草津温泉に3店舗）", specialty: "茶まんじゅう・二色あんまんじゅう（公式）。価格は二次情報が混在し要確認", hours: "要確認（湯畑店8:30〜19:00とする最近の二次情報、設計時は8:00〜21:00説）", closed: "要確認", officialUrl: "https://www.honke-chichiya.com/", sourceUrl: "https://www.honke-chichiya.com/", checkedAt: "2026-12-13", note: "店舗公式で商品と3店舗展開を確認。営業時間・価格は公式本文で直接確認できず来店前に要確認" },
+      { name: "本家ちちや湯畑店", category: "スイーツ・温泉まんじゅう", area: "湯畑周辺（公式。草津温泉に3店舗）", specialty: "茶まんじゅう・二色あんまんじゅう（公式）。価格は二次情報が混在し要確認", hours: "要確認（湯畑店8:30〜19:00とする最近の二次情報、設計時は8:00〜21:00説）", closed: "要確認", officialUrl: "https://www.honke-chichiya.com/", gmapQuery: "本家ちちや 湯畑店 草津温泉", sourceUrl: "https://www.honke-chichiya.com/", checkedAt: "2026-12-13", note: "店舗公式で商品と3店舗展開を確認。営業時間・価格は公式本文で直接確認できず来店前に要確認" },
     ],
   },
   {
     routeId: "day-kusatsu-yubatake-yumomi-sanyu",
     spotName: "昼食（湯畑・西の河原通り周辺のそば等）",
     shops: [
-      { name: "そばきち湯畑店", category: "食事・そば", area: "湯畑周辺（公式）", specialty: "もりそば、黒まいたけ天ざるそば等（公式）。個別価格は要確認", hours: "要確認（平日11:00〜14:30、土日11:00〜16:00程度とする二次情報）", closed: "要確認", officialUrl: "https://sobakichi.kusatsuonsen-tomoeya.com/", sourceUrl: "https://sobakichi.kusatsuonsen-tomoeya.com/", checkedAt: "2026-12-13", note: "店舗公式でメニューを確認。営業時間・定休日は公式本文で直接確認できず来店前に要確認。昼食12:15枠は二次情報の営業時間内" },
+      { name: "そばきち湯畑店", category: "食事・そば", area: "湯畑周辺（公式）", specialty: "もりそば、黒まいたけ天ざるそば等（公式）。個別価格は要確認", hours: "要確認（平日11:00〜14:30、土日11:00〜16:00程度とする二次情報）", closed: "要確認", officialUrl: "https://sobakichi.kusatsuonsen-tomoeya.com/", gmapQuery: "そばきち 湯畑店 草津温泉", sourceUrl: "https://sobakichi.kusatsuonsen-tomoeya.com/", checkedAt: "2026-12-13", note: "店舗公式でメニューを確認。営業時間・定休日は公式本文で直接確認できず来店前に要確認。昼食12:15枠は二次情報の営業時間内" },
     ],
   },
   {
     routeId: "day-dazaifu-tenmangu-kyuhaku",
     spotName: "参道へ戻り、茶屋で梅ヶ枝餅と抹茶の休憩・土産",
     shops: [
-      { name: "かさの家", category: "スイーツ・梅ヶ枝餅", area: "太宰府天満宮参道（公式）", specialty: "梅ヶ枝餅。現行価格は1個180円・5個900円・10個1,800円（太宰府観光協会店舗紹介を引く二次情報で複数一致）。公式ページは5個650円・10個1,300円の旧価格表記のため店頭価格を要確認。毎月17日は古代米入り、毎月25日はよもぎ入りの日（公式）", hours: "9:00〜18:00とされる（二次一致・要確認）", closed: "年中無休とされる（二次一致・要確認）", officialUrl: "http://www.kasanoya.com/umegaemochi.html", sourceUrl: "http://www.kasanoya.com/umegaemochi.html", checkedAt: "2026-12-20", note: "店舗公式で梅ヶ枝餅と17日・25日の限定品を確認。価格は公式ページの旧表記と現行説が食い違うため店頭で要確認" },
+      { name: "かさの家", category: "スイーツ・梅ヶ枝餅", area: "太宰府天満宮参道（公式）", specialty: "梅ヶ枝餅。現行価格は1個180円・5個900円・10個1,800円（太宰府観光協会店舗紹介を引く二次情報で複数一致）。公式ページは5個650円・10個1,300円の旧価格表記のため店頭価格を要確認。毎月17日は古代米入り、毎月25日はよもぎ入りの日（公式）", hours: "9:00〜18:00とされる（二次一致・要確認）", closed: "年中無休とされる（二次一致・要確認）", officialUrl: "http://www.kasanoya.com/umegaemochi.html", gmapQuery: "かさの家 太宰府天満宮 参道", sourceUrl: "http://www.kasanoya.com/umegaemochi.html", checkedAt: "2026-12-20", note: "店舗公式で梅ヶ枝餅と17日・25日の限定品を確認。価格は公式ページの旧表記と現行説が食い違うため店頭で要確認" },
     ],
   },
   {
     routeId: "day-dazaifu-tenmangu-kyuhaku",
     spotName: "昼食（参道周辺）",
     shops: [
-      { name: "縁結び食堂 蕎麦 なみ満", category: "食事・蕎麦", area: "太宰府参道から少し入った古民家（公式）", specialty: "蕎麦（公式）。個別メニュー・価格は要確認", hours: "11:00〜15:00、受付終了14:30、予約不可（公式）", closed: "毎週水曜日（公式）", officialUrl: "https://www.dazaifu-namiman.com/", sourceUrl: "https://www.dazaifu-namiman.com/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・定休日を確認。昼食12:30枠に適合し、水曜は代替を用意する" },
+      { name: "縁結び食堂 蕎麦 なみ満", category: "食事・蕎麦", area: "太宰府参道から少し入った古民家（公式）", specialty: "蕎麦（公式）。個別メニュー・価格は要確認", hours: "11:00〜15:00、受付終了14:30、予約不可（公式）", closed: "毎週水曜日（公式）", officialUrl: "https://www.dazaifu-namiman.com/", gmapQuery: "なみ満 太宰府", sourceUrl: "https://www.dazaifu-namiman.com/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・定休日を確認。昼食12:30枠に適合し、水曜は代替を用意する" },
     ],
   },
   {
     routeId: "day-matsue-castle-horikawa-shinjiko",
     spotName: "和菓子休憩（彩雲堂本店等）",
     shops: [
-      { name: "彩雲堂本店", category: "スイーツ・若草等の茶菓子", area: "松江市天神町（公式）", specialty: "代表銘菓「若草」。若草3個入り756円とする二次情報は価格改定の可能性があるため要確認", hours: "要確認（9:00〜18:00とする二次情報。公式トップで営業時間の直接確認は未了）", closed: "要確認（公式トップの12月案内では本店は年内休まず営業。木曜定休説は他店舗の混同の可能性があり本店には不採用）", officialUrl: "https://www.saiundo.co.jp/", sourceUrl: "https://www.saiundo.co.jp/", checkedAt: "2026-12-13", note: "店舗公式で12月の本店営業案内を確認。通年の定休日・営業時間・価格は来店前に要確認" },
+      { name: "彩雲堂本店", category: "スイーツ・若草等の茶菓子", area: "松江市天神町（公式）", specialty: "代表銘菓「若草」。若草3個入り756円とする二次情報は価格改定の可能性があるため要確認", hours: "要確認（9:00〜18:00とする二次情報。公式トップで営業時間の直接確認は未了）", closed: "要確認（公式トップの12月案内では本店は年内休まず営業。木曜定休説は他店舗の混同の可能性があり本店には不採用）", officialUrl: "https://www.saiundo.co.jp/", gmapQuery: "彩雲堂 本店 松江 天神町", sourceUrl: "https://www.saiundo.co.jp/", checkedAt: "2026-12-13", note: "店舗公式で12月の本店営業案内を確認。通年の定休日・営業時間・価格は来店前に要確認" },
     ],
   },
   {
     routeId: "day-matsue-castle-horikawa-shinjiko",
     spotName: "昼食（城下町・京橋周辺、しじみ・鯛めし等は候補）",
     shops: [
-      { name: "皆美館", category: "食事・家伝鯛めし", area: "宍道湖畔・松江市末次本町（公式）", specialty: "家伝料理「鯛めし」や季節の会席を日帰り昼食でも利用できる旨を公式で確認。個別価格は要確認", hours: "要確認（昼11:30〜15:00とする二次情報。公式トップで営業時間の直接確認は未了）", closed: "要確認（不定休とする二次情報）", officialUrl: "https://www.minami-g.co.jp/minamikan/", sourceUrl: "https://www.minami-g.co.jp/minamikan/", checkedAt: "2026-12-13", note: "店舗公式で鯛めしと日帰り利用を確認。営業時間・定休日・予約条件は来店前に要確認" },
+      { name: "皆美館", category: "食事・家伝鯛めし", area: "宍道湖畔・松江市末次本町（公式）", specialty: "家伝料理「鯛めし」や季節の会席を日帰り昼食でも利用できる旨を公式で確認。個別価格は要確認", hours: "要確認（昼11:30〜15:00とする二次情報。公式トップで営業時間の直接確認は未了）", closed: "要確認（不定休とする二次情報）", officialUrl: "https://www.minami-g.co.jp/minamikan/", gmapQuery: "皆美館 松江 末次本町", sourceUrl: "https://www.minami-g.co.jp/minamikan/", checkedAt: "2026-12-13", note: "店舗公式で鯛めしと日帰り利用を確認。営業時間・定休日・予約条件は来店前に要確認" },
     ],
   },
   {
     routeId: "day-beppu-jigoku-jigokumushi-takegawara",
     spotName: "バスで別府駅前へ戻り、駅周辺散策・土産",
     shops: [
-      { name: "岡本屋売店", category: "スイーツ・地獄蒸しプリン", area: "明礬温泉（公式）。標準行程には含めず、鉄輪から明礬への寄り道任意でバス接続は要確認", specialty: "地獄蒸しプリン（公式）。個別価格は要確認（440円とする二次情報）", hours: "8:30〜18:30、ラストオーダー17:30（公式）", closed: "定休日なし・年中無休（公式）", officialUrl: "https://jigoku-prin.com/sp/en/shop.htm", sourceUrl: "https://jigoku-prin.com/sp/en/shop.htm", checkedAt: "2026-12-13", note: "店舗公式で営業時間・定休日なし・地獄蒸しプリンを確認。明礬への移動時間は行程に織り込んでおらず寄り道時は要確認" },
+      { name: "岡本屋売店", category: "スイーツ・地獄蒸しプリン", area: "明礬温泉（公式）。標準行程には含めず、鉄輪から明礬への寄り道任意でバス接続は要確認", specialty: "地獄蒸しプリン（公式）。個別価格は要確認（440円とする二次情報）", hours: "8:30〜18:30、ラストオーダー17:30（公式）", closed: "定休日なし・年中無休（公式）", officialUrl: "https://jigoku-prin.com/sp/en/shop.htm", gmapQuery: "岡本屋売店 明礬温泉 別府", sourceUrl: "https://jigoku-prin.com/sp/en/shop.htm", checkedAt: "2026-12-13", note: "店舗公式で営業時間・定休日なし・地獄蒸しプリンを確認。明礬への移動時間は行程に織り込んでおらず寄り道時は要確認" },
     ],
   },
   {
     routeId: "day-beppu-jigoku-jigokumushi-takegawara",
     spotName: "地獄蒸し工房鉄輪で昼食（自分で蒸す体験）",
     shops: [
-      { name: "地獄蒸し工房鉄輪", category: "食事・地獄蒸し体験", area: "鉄輪温泉（公式）", specialty: "温泉蒸気で食材を蒸す地獄蒸し。釜使用料は小400円・大600円（15分以内）、食材は館内購入または持ち込み料600〜800円とされる（二次一致）", hours: "10:00〜19:00、ラストオーダー18:00（公式）", closed: "毎月第3水曜（祝日の場合は翌日）（公式）", officialUrl: "https://jigokumushi.com/", sourceUrl: "https://jigokumushi.com/", checkedAt: "2026-12-13", note: "施設公式で営業時間・第3水曜休館・予約不可（番号札順）を確認。釜使用料・食材条件は二次一致のため要確認。混雑時は待ち時間を予備に含める" },
+      { name: "地獄蒸し工房鉄輪", category: "食事・地獄蒸し体験", area: "鉄輪温泉（公式）", specialty: "温泉蒸気で食材を蒸す地獄蒸し。釜使用料は小400円・大600円（15分以内）、食材は館内購入または持ち込み料600〜800円とされる（二次一致）", hours: "10:00〜19:00、ラストオーダー18:00（公式）", closed: "毎月第3水曜（祝日の場合は翌日）（公式）", officialUrl: "https://jigokumushi.com/", gmapQuery: "地獄蒸し工房 鉄輪 別府", sourceUrl: "https://jigokumushi.com/", checkedAt: "2026-12-13", note: "施設公式で営業時間・第3水曜休館・予約不可（番号札順）を確認。釜使用料・食材条件は二次一致のため要確認。混雑時は待ち時間を予備に含める" },
     ],
   },
   {
     routeId: "day-kawagoe-koedo-kashiya-hikawa",
     spotName: "菓子屋横丁 食べ歩き（いも恋・ふ菓子等）",
     shops: [
-      { name: "菓匠右門 菓子屋横丁店", category: "スイーツ・いも恋", area: "菓子屋横丁・川越市元町2丁目11-3（公式）", specialty: "いも恋等のさつまいも菓子。いも恋6個入り1,160円とする二次情報は店舗・時期で異なる可能性があるため要確認", hours: "10:00〜17:00（公式店舗案内）", closed: "定休日なし、年末年始は除く（公式店舗案内）", officialUrl: "https://imokoi.com/", sourceUrl: "https://imokoi.com/", checkedAt: "2026-12-13", note: "店舗公式で菓子屋横丁店の営業時間・定休日なしを確認し、設計時の不定休説は不採用。価格は要確認" },
+      { name: "菓匠右門 菓子屋横丁店", category: "スイーツ・いも恋", area: "菓子屋横丁・川越市元町2丁目11-3（公式）", specialty: "いも恋等のさつまいも菓子。いも恋6個入り1,160円とする二次情報は店舗・時期で異なる可能性があるため要確認", hours: "10:00〜17:00（公式店舗案内）", closed: "定休日なし、年末年始は除く（公式店舗案内）", officialUrl: "https://imokoi.com/", gmapQuery: "菓匠右門 菓子屋横丁店 川越", sourceUrl: "https://imokoi.com/", checkedAt: "2026-12-13", note: "店舗公式で菓子屋横丁店の営業時間・定休日なしを確認し、設計時の不定休説は不採用。価格は要確認" },
     ],
   },
   {
     routeId: "day-kawagoe-koedo-kashiya-hikawa",
     spotName: "昼食（うなぎ・芋料理等）",
     shops: [
-      { name: "川越 いちのや 本店", category: "食事・うなぎ", area: "川越市松江町1-18-10、本川越駅から徒歩8分（公式）", specialty: "うなぎ料理。ひつまぶし3,980円（税込）を公式で確認", hours: "火〜金11:00〜15:00・16:30〜20:30、土日祝11:00〜21:00、ラストオーダーは閉店10分前（公式）", closed: "月曜（祝日の場合は翌火曜）（公式）", officialUrl: "https://kawagoeichinoya.owst.jp/", sourceUrl: "https://kawagoeichinoya.owst.jp/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・月曜定休・ひつまぶし価格を確認。昼食12:15枠に適合し、月曜は代替を用意する" },
+      { name: "川越 いちのや 本店", category: "食事・うなぎ", area: "川越市松江町1-18-10、本川越駅から徒歩8分（公式）", specialty: "うなぎ料理。ひつまぶし3,980円（税込）を公式で確認", hours: "火〜金11:00〜15:00・16:30〜20:30、土日祝11:00〜21:00、ラストオーダーは閉店10分前（公式）", closed: "月曜（祝日の場合は翌火曜）（公式）", officialUrl: "https://kawagoeichinoya.owst.jp/", gmapQuery: "いちのや 本店 川越", sourceUrl: "https://kawagoeichinoya.owst.jp/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・月曜定休・ひつまぶし価格を確認。昼食12:15枠に適合し、月曜は代替を用意する" },
     ],
   },
   {
     routeId: "day-toyama-kansui-castle-glass",
     spotName: "富山駅へ戻り、駅ナカでますのすし等の土産",
     shops: [
-      { name: "ますのすし本舗 源 JR富山駅中央改札前売店", category: "食事・ますのすし", area: "JR富山駅・中央改札前（公式店舗ページ）", specialty: "ますのすし。ますのすし一重1,500円・小丸1,000円とする二次情報は価格改定の可能性があるため要確認", hours: "中央改札前売店6:30〜20:00（公式店舗ページで確認）。6:00〜21:30説は不採用", closed: "要確認（公式店舗ページに定休日の明記なし）", officialUrl: "https://www.minamoto.co.jp/store/toyama-station-shop", sourceUrl: "https://www.minamoto.co.jp/store/toyama-station-shop", checkedAt: "2026-12-13", note: "店舗公式で中央改札前売店の営業時間を確認し不一致を解消。駅売店は持ち帰り前提で、昼食の店内飲食店は別途特定が先" },
+      { name: "ますのすし本舗 源 JR富山駅中央改札前売店", category: "食事・ますのすし", area: "JR富山駅・中央改札前（公式店舗ページ）", specialty: "ますのすし。ますのすし一重1,500円・小丸1,000円とする二次情報は価格改定の可能性があるため要確認", hours: "中央改札前売店6:30〜20:00（公式店舗ページで確認）。6:00〜21:30説は不採用", closed: "要確認（公式店舗ページに定休日の明記なし）", officialUrl: "https://www.minamoto.co.jp/store/toyama-station-shop", gmapQuery: "ますのすし本舗 源 富山駅", sourceUrl: "https://www.minamoto.co.jp/store/toyama-station-shop", checkedAt: "2026-12-13", note: "店舗公式で中央改札前売店の営業時間を確認し不一致を解消。駅売店は持ち帰り前提で、昼食の店内飲食店は別途特定が先" },
     ],
   },
   {
     routeId: "day-toyama-kansui-castle-glass",
     spotName: "スイーツ休憩（甘金丹等は候補）",
     shops: [
-      { name: "リブラン とやマルシェ店", category: "スイーツ・甘金丹", area: "JR富山駅・とやマルシェ（二次情報）", specialty: "甘金丹・富也萬（製造元公式トップで確認）", hours: "要確認（公式の店舗一覧ページ本文に到達できず。二次情報は9:00〜20:30と8:30〜20:30で不一致）", closed: "要確認（不定休とする二次情報）", officialUrl: "https://www.lisblanc.com/", sourceUrl: "https://www.lisblanc.com/", checkedAt: "2026-12-13", note: "製造元の公式サイトURLは確認。とやマルシェ店の営業時間・定休日・価格は公式店舗ページで要確認" },
+      { name: "リブラン とやマルシェ店", category: "スイーツ・甘金丹", area: "JR富山駅・とやマルシェ（二次情報）", specialty: "甘金丹・富也萬（製造元公式トップで確認）", hours: "要確認（公式の店舗一覧ページ本文に到達できず。二次情報は9:00〜20:30と8:30〜20:30で不一致）", closed: "要確認（不定休とする二次情報）", officialUrl: "https://www.lisblanc.com/", gmapQuery: "リブラン とやマルシェ店 富山駅", sourceUrl: "https://www.lisblanc.com/", checkedAt: "2026-12-13", note: "製造元の公式サイトURLは確認。とやマルシェ店の営業時間・定休日・価格は公式店舗ページで要確認" },
     ],
   },
   {
     routeId: "day-narita-shinshoji-omotesando-unagi",
     spotName: "表参道へ戻り昼食（うなぎ）",
     shops: [
-      { name: "川豊本店", category: "食事・うなぎ", area: "成田山表参道・仲町（二次情報）", specialty: "うな重。3,200円〜とする二次情報は要確認", hours: "10:00〜17:00（ラストオーダー、7〜8月は18:00）とされる（二次一致。公式トップに到達したが時間・定休日の公式本文は未到達で要確認）", closed: "定休日なし（臨時休業あり）とされる（二次一致・要確認）", officialUrl: "https://www.unagi-kawatoyo.com/", sourceUrl: "https://www.unagi-kawatoyo.com/", checkedAt: "2026-12-20", note: "公式サイトURLは確認。整理券制・席の予約不可とする二次情報があり、支払い方法・待ち時間は来店前に要確認" },
+      { name: "川豊本店", category: "食事・うなぎ", area: "成田山表参道・仲町（二次情報）", specialty: "うな重。3,200円〜とする二次情報は要確認", hours: "10:00〜17:00（ラストオーダー、7〜8月は18:00）とされる（二次一致。公式トップに到達したが時間・定休日の公式本文は未到達で要確認）", closed: "定休日なし（臨時休業あり）とされる（二次一致・要確認）", officialUrl: "https://www.unagi-kawatoyo.com/", gmapQuery: "川豊 本店 成田山表参道", sourceUrl: "https://www.unagi-kawatoyo.com/", checkedAt: "2026-12-20", note: "公式サイトURLは確認。整理券制・席の予約不可とする二次情報があり、支払い方法・待ち時間は来店前に要確認" },
     ],
   },
   {
     routeId: "day-narita-shinshoji-omotesando-unagi",
     spotName: "スイーツ休憩（あんみつ等の甘味）",
     shops: [
-      { name: "三芳家", category: "スイーツ・甘味", area: "成田山表参道・仲町（二次情報）", specialty: "あんみつ等の甘味", hours: "10:00〜17:00（ラストオーダー）とされる（二次情報。公式サイトの営業時間表は本文抽出できず要確認）", closed: "水曜定休。2026年12月は2日・9日・16日・23日の水曜休業（公式サイトで確認）", officialUrl: "https://miyoshiya-narita.com/", sourceUrl: "https://miyoshiya-narita.com/", checkedAt: "2026-12-13", note: "店舗公式で2026年12月の水曜休業を確認。営業時間・価格は公式で要確認。天候により休業する場合がある旨も公式に記載" },
+      { name: "三芳家", category: "スイーツ・甘味", area: "成田山表参道・仲町（二次情報）", specialty: "あんみつ等の甘味", hours: "10:00〜17:00（ラストオーダー）とされる（二次情報。公式サイトの営業時間表は本文抽出できず要確認）", closed: "水曜定休。2026年12月は2日・9日・16日・23日の水曜休業（公式サイトで確認）", officialUrl: "https://miyoshiya-narita.com/", gmapQuery: "三芳家 成田山表参道", sourceUrl: "https://miyoshiya-narita.com/", checkedAt: "2026-12-13", note: "店舗公式で2026年12月の水曜休業を確認。営業時間・価格は公式で要確認。天候により休業する場合がある旨も公式に記載" },
     ],
   },
   {
     routeId: "day-otaru-canal-sakaimachi-sushi",
     spotName: "スイーツ休憩（ルタオ本店のカフェ等は候補）",
     shops: [
-      { name: "小樽洋菓子舗ルタオ本店", category: "スイーツ・チーズケーキ", area: "小樽市堺町7-16（公式）", specialty: "ドゥーブルフロマージュ。価格は要確認", hours: "SHOP・CAFEとも9:00〜18:00（カフェ最終注文17:30、混雑時は早まる場合あり、1人1オーダー制）（公式店舗ページで確認）", closed: "定休日なし（公式。季節により変更の可能性ありとの注記あり）", officialUrl: "https://www.letao-brand.jp/shop/letao/", sourceUrl: "https://www.letao-brand.jp/shop/letao/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・定休日なしを確認。カフェの予約可否は要確認" },
+      { name: "小樽洋菓子舗ルタオ本店", category: "スイーツ・チーズケーキ", area: "小樽市堺町7-16（公式）", specialty: "ドゥーブルフロマージュ。価格は要確認", hours: "SHOP・CAFEとも9:00〜18:00（カフェ最終注文17:30、混雑時は早まる場合あり、1人1オーダー制）（公式店舗ページで確認）", closed: "定休日なし（公式。季節により変更の可能性ありとの注記あり）", officialUrl: "https://www.letao-brand.jp/shop/letao/", gmapQuery: "ルタオ 本店 小樽 堺町", sourceUrl: "https://www.letao-brand.jp/shop/letao/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・定休日なしを確認。カフェの予約可否は要確認" },
     ],
   },
   {
     routeId: "day-otaru-canal-sakaimachi-sushi",
     spotName: "昼食（寿司）",
     shops: [
-      { name: "おたる政寿司本店", category: "食事・寿司", area: "小樽市花園1-1-1・寿司屋通り（公式）", specialty: "にぎり寿司。にぎりセット4,180円〜（公式）", hours: "昼11:00〜15:00（最終注文14:30）・夜17:00〜21:00（最終注文20:30）（公式本店ページで確認）", closed: "水曜・1月1日（公式）", officialUrl: "https://masazushi.co.jp/shop-honten/", sourceUrl: "https://masazushi.co.jp/shop-honten/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・定休日・価格を確認。堺町通りからは離れるため移動手段の確認が先" },
+      { name: "おたる政寿司本店", category: "食事・寿司", area: "小樽市花園1-1-1・寿司屋通り（公式）", specialty: "にぎり寿司。にぎりセット4,180円〜（公式）", hours: "昼11:00〜15:00（最終注文14:30）・夜17:00〜21:00（最終注文20:30）（公式本店ページで確認）", closed: "水曜・1月1日（公式）", officialUrl: "https://masazushi.co.jp/shop-honten/", gmapQuery: "おたる政寿司 本店", sourceUrl: "https://masazushi.co.jp/shop-honten/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・定休日・価格を確認。堺町通りからは離れるため移動手段の確認が先" },
     ],
   },
   {
     routeId: "day-yufuin-yunotsubo-kinrin-onsen",
     spotName: "B-speakでPロールを確保",
     shops: [
-      { name: "B-speak", category: "スイーツ・ロールケーキ", area: "由布院・湯の坪街道方面（公式）", specialty: "Pロール プレーン1本1,620円（2027年1月1日より1,728円、公式）・店頭販売のみ・消費期限当日限り・要冷蔵（公式）", hours: "10:00〜17:00（公式）", closed: "不定休（年2回）（公式）", officialUrl: "http://www.b-speak.net/", sourceUrl: "http://www.b-speak.net/", checkedAt: "2026-12-20", note: "店舗公式で営業時間・定休日・Pロール価格を確認。早期完売がありうるため行程の早い時間に確保する" },
+      { name: "B-speak", category: "スイーツ・ロールケーキ", area: "由布院・湯の坪街道方面（公式）", specialty: "Pロール プレーン1本1,620円（2027年1月1日より1,728円、公式）・店頭販売のみ・消費期限当日限り・要冷蔵（公式）", hours: "10:00〜17:00（公式）", closed: "不定休（年2回）（公式）", officialUrl: "http://www.b-speak.net/", gmapQuery: "B-speak 湯布院", sourceUrl: "http://www.b-speak.net/", checkedAt: "2026-12-20", note: "店舗公式で営業時間・定休日・Pロール価格を確認。早期完売がありうるため行程の早い時間に確保する" },
     ],
   },
   {
     routeId: "day-yufuin-yunotsubo-kinrin-onsen",
     spotName: "昼食（金鱗湖周辺、豊後牛まぶし等は候補）",
     shops: [
-      { name: "由布まぶし心 金鱗湖本店", category: "食事・郷土料理（まぶし）", area: "金鱗湖畔・由布市湯布院町川上、由布院駅から徒歩約30分（公式）", specialty: "豊後牛まぶし・地鶏まぶし。価格は公式トップ本文に記載がなく要確認（豊後牛まぶし3,200円・地鶏まぶし2,850円とする二次情報）", hours: "10:30〜18:30（最終注文17:30）（公式）", closed: "不定休（公式）", officialUrl: "https://yufumabushi-shin.com/", sourceUrl: "https://yufumabushi-shin.com/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・不定休を確認。価格と混雑時の待ち時間は来店前に要確認" },
+      { name: "由布まぶし心 金鱗湖本店", category: "食事・郷土料理（まぶし）", area: "金鱗湖畔・由布市湯布院町川上、由布院駅から徒歩約30分（公式）", specialty: "豊後牛まぶし・地鶏まぶし。価格は公式トップ本文に記載がなく要確認（豊後牛まぶし3,200円・地鶏まぶし2,850円とする二次情報）", hours: "10:30〜18:30（最終注文17:30）（公式）", closed: "不定休（公式）", officialUrl: "https://yufumabushi-shin.com/", gmapQuery: "由布まぶし心 金鱗湖本店", sourceUrl: "https://yufumabushi-shin.com/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・不定休を確認。価格と混雑時の待ち時間は来店前に要確認" },
     ],
   },
   {
     routeId: "day-sakata-sankyo-honma-somaro",
     spotName: "昼食（平田牧場直営のとんかつ等は候補）",
     shops: [
-      { name: "平田牧場 とんや 酒田店", category: "食事・とんかつ", area: "酒田市みずほ2-17-8（二次情報）。中心部からは離れる", specialty: "平田牧場の三元豚とんかつ。個別価格は要確認", hours: "要確認（公式ページに到達できず未確認。二次情報は昼11:00〜14:30・夜17:00〜20:30と、昼11:00〜15:00（最終注文14:30）・夜17:00〜20:30（最終注文20:00）で不一致）", closed: "要確認（公式ページ未到達のため定休日は未確認）", officialUrl: "https://www.hiraboku.info/shop/tonya", sourceUrl: "https://www.hiraboku.info/shop/tonya", checkedAt: "2026-12-13", note: "公式URLは特定できたが公式ページへ到達できなかったため、営業時間・定休日・価格はすべて要確認。移動手段とあわせて来店前に公式で再確認" },
+      { name: "平田牧場 とんや 酒田店", category: "食事・とんかつ", area: "酒田市みずほ2-17-8（二次情報）。中心部からは離れる", specialty: "平田牧場の三元豚とんかつ。個別価格は要確認", hours: "要確認（公式ページに到達できず未確認。二次情報は昼11:00〜14:30・夜17:00〜20:30と、昼11:00〜15:00（最終注文14:30）・夜17:00〜20:30（最終注文20:00）で不一致）", closed: "要確認（公式ページ未到達のため定休日は未確認）", officialUrl: "https://www.hiraboku.info/shop/tonya", gmapQuery: "平田牧場 とんや 酒田店", sourceUrl: "https://www.hiraboku.info/shop/tonya", checkedAt: "2026-12-13", note: "公式URLは特定できたが公式ページへ到達できなかったため、営業時間・定休日・価格はすべて要確認。移動手段とあわせて来店前に公式で再確認" },
     ],
   },
   {
     routeId: "day-sakata-sankyo-honma-somaro",
     spotName: "スイーツ休憩（日和山小幡楼のヒヨリベーカリー＆カフェ等は候補）",
     shops: [
-      { name: "日和山小幡楼 ヒヨリベーカリー＆カフェ", category: "スイーツ・ベーカリーカフェ", area: "日和山公園・酒田市南新町（公式）", specialty: "地元食材のパンとカフェメニュー。個別価格は要確認", hours: "要確認（公式トップに通常営業時間の記載なし。二次情報は8:30〜17:30／9:00〜19:00／10:00〜18:00の三説で未解消）", closed: "年末年始は12月29〜31日休館、1月1日は9:00〜16:00（L.O.15:00）の特別営業（公式確認）。通常営業の定休日は要確認", officialUrl: "https://www.obatarou.jp/", sourceUrl: "https://www.obatarou.jp/", checkedAt: "2026-12-30", note: "施設公式で年末年始の特別営業を確認（1月1日9:00〜16:00、L.O.15:00）。通常営業時間・定休日は公式の店舗案内ページで要確認" },
+      { name: "日和山小幡楼 ヒヨリベーカリー＆カフェ", category: "スイーツ・ベーカリーカフェ", area: "日和山公園・酒田市南新町（公式）", specialty: "地元食材のパンとカフェメニュー。個別価格は要確認", hours: "要確認（公式トップに通常営業時間の記載なし。二次情報は8:30〜17:30／9:00〜19:00／10:00〜18:00の三説で未解消）", closed: "年末年始は12月29〜31日休館、1月1日は9:00〜16:00（L.O.15:00）の特別営業（公式確認）。通常営業の定休日は要確認", officialUrl: "https://www.obatarou.jp/", gmapQuery: "小幡楼 日和山 酒田", sourceUrl: "https://www.obatarou.jp/", checkedAt: "2026-12-30", note: "施設公式で年末年始の特別営業を確認（1月1日9:00〜16:00、L.O.15:00）。通常営業時間・定休日は公式の店舗案内ページで要確認" },
     ],
   },
   {
     routeId: "day-shirakawago-gassho-ogimachi",
     spotName: "昼食（手打ちそば等は候補）",
     shops: [
-      { name: "蕎麦 脇本", category: "食事・手打ちそば", area: "白川村荻町・バスターミナルから徒歩15分（二次情報）", specialty: "手打ちそば。ざるそば飛騨牛ミニステーキ丼セット2,500円とする二次情報は要確認", hours: "要確認（公式トップに営業時間の記載なし。二次情報は4月中旬〜10月6:00〜17:00・冬期8:00〜17:00）", closed: "年中無休とされる（二次情報・要確認）", officialUrl: "https://www.sobawakimoto.com/", sourceUrl: "https://www.sobawakimoto.com/", checkedAt: "2026-12-20", note: "公式URLは特定。営業時間・定休日・価格は公式本文に記載がなく要確認。食事客専用駐車場あり・食事客は無料（公式、警備委員へ申告）" },
+      { name: "蕎麦 脇本", category: "食事・手打ちそば", area: "白川村荻町・バスターミナルから徒歩15分（二次情報）", specialty: "手打ちそば。ざるそば飛騨牛ミニステーキ丼セット2,500円とする二次情報は要確認", hours: "要確認（公式トップに営業時間の記載なし。二次情報は4月中旬〜10月6:00〜17:00・冬期8:00〜17:00）", closed: "年中無休とされる（二次情報・要確認）", officialUrl: "https://www.sobawakimoto.com/", gmapQuery: "蕎麦 脇本 白川郷", sourceUrl: "https://www.sobawakimoto.com/", checkedAt: "2026-12-20", note: "公式URLは特定。営業時間・定休日・価格は公式本文に記載がなく要確認。食事客専用駐車場あり・食事客は無料（公式、警備委員へ申告）" },
     ],
   },
   {
     routeId: "day-shirakawago-gassho-ogimachi",
     spotName: "集落の自由散策とスイーツ休憩（ぷりんの家等は候補）",
     shops: [
-      { name: "白川郷 ぷりんの家", category: "スイーツ・プリン", area: "白川村荻町（公式）", specialty: "なめらかぷりん・水ぷりん・五平餅ぷりん（公式で商品構成を確認）。価格は公式本文に記載なし・要確認", hours: "10:00〜16:30（公式）", closed: "水曜日（臨時休業あり）、年末年始12月29日〜1月4日休業（公式）", officialUrl: "https://purin-no-ie.com/", sourceUrl: "https://purin-no-ie.com/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・定休日・年末年始休業を確認。水曜は神田家とともに休みのため代替候補を用意する" },
+      { name: "白川郷 ぷりんの家", category: "スイーツ・プリン", area: "白川村荻町（公式）", specialty: "なめらかぷりん・水ぷりん・五平餅ぷりん（公式で商品構成を確認）。価格は公式本文に記載なし・要確認", hours: "10:00〜16:30（公式）", closed: "水曜日（臨時休業あり）、年末年始12月29日〜1月4日休業（公式）", officialUrl: "https://purin-no-ie.com/", gmapQuery: "ぷりんの家 白川郷", sourceUrl: "https://purin-no-ie.com/", checkedAt: "2026-12-13", note: "店舗公式で営業時間・定休日・年末年始休業を確認。水曜は神田家とともに休みのため代替候補を用意する" },
     ],
   },
 
@@ -16565,6 +16657,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n}件のルート",
     "empty": "このジャンルのルートはまだありません。",
     "budget": "予算目安（1人）",
+    "gmap": "Googleマップで見る",
     "budgetTentative": "仮置き・要確認",
     "rain": "雨天・荒天時の代替",
     "stay": "滞在約{n}分",
@@ -16601,6 +16694,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} route(s)",
     "empty": "No routes in this genre yet.",
     "budget": "Budget guide (per person)",
+    "gmap": "View on Google Maps",
     "budgetTentative": "Provisional — to be confirmed",
     "rain": "Rain / bad-weather alternative",
     "stay": "Stay approx. {n} min",
@@ -16637,6 +16731,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} 條路線",
     "empty": "此類型尚無路線。",
     "budget": "預算參考（每人）",
+    "gmap": "在 Google 地圖查看",
     "budgetTentative": "暫定・待確認",
     "rain": "雨天・惡劣天氣替代方案",
     "stay": "停留約 {n} 分鐘",
@@ -16673,6 +16768,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} 条路线",
     "empty": "该类型尚无路线。",
     "budget": "预算参考（每人）",
+    "gmap": "在 Google 地图查看",
     "budgetTentative": "暂定・待确认",
     "rain": "雨天・恶劣天气替代方案",
     "stay": "停留约 {n} 分钟",
@@ -16709,6 +16805,7 @@ const DAY_ROUTE_I18N = {
     "count": "코스 {n}건",
     "empty": "이 장르의 코스는 아직 없습니다.",
     "budget": "예산 기준(1인)",
+    "gmap": "Google 지도에서 보기",
     "budgetTentative": "임시값・확인 필요",
     "rain": "우천・악천후 시 대안",
     "stay": "체류 약 {n}분",
@@ -16745,6 +16842,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} เส้นทาง",
     "empty": "ยังไม่มีเส้นทางในประเภทนี้",
     "budget": "งบประมาณโดยประมาณ (ต่อคน)",
+    "gmap": "ดูใน Google Maps",
     "budgetTentative": "ค่าชั่วคราว・ต้องยืนยัน",
     "rain": "ทางเลือกเมื่อฝนตก・อากาศเลวร้าย",
     "stay": "อยู่ประมาณ {n} นาที",
@@ -16781,6 +16879,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} lộ trình",
     "empty": "Chưa có lộ trình thuộc thể loại này.",
     "budget": "Ngân sách tham khảo (mỗi người)",
+    "gmap": "Xem trên Google Maps",
     "budgetTentative": "Tạm tính・cần xác nhận",
     "rain": "Phương án khi mưa・thời tiết xấu",
     "stay": "Lưu lại khoảng {n} phút",
@@ -16817,6 +16916,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} rute",
     "empty": "Belum ada rute dalam genre ini.",
     "budget": "Perkiraan anggaran (per orang)",
+    "gmap": "Lihat di Google Maps",
     "budgetTentative": "Sementara・perlu konfirmasi",
     "rain": "Alternatif saat hujan・cuaca buruk",
     "stay": "Singgah sekitar {n} menit",
@@ -16853,6 +16953,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} laluan",
     "empty": "Belum ada laluan dalam genre ini.",
     "budget": "Anggaran belanjawan (seorang)",
+    "gmap": "Lihat di Google Maps",
     "budgetTentative": "Sementara・perlu pengesahan",
     "rain": "Alternatif ketika hujan・cuaca buruk",
     "stay": "Singgah kira-kira {n} minit",
@@ -16889,6 +16990,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} ruta(s)",
     "empty": "Aún no hay rutas de este género.",
     "budget": "Presupuesto orientativo (por persona)",
+    "gmap": "Ver en Google Maps",
     "budgetTentative": "Provisional・por confirmar",
     "rain": "Alternativa con lluvia・mal tiempo",
     "stay": "Estancia aprox. {n} min",
@@ -16925,6 +17027,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} itinéraire(s)",
     "empty": "Aucun itinéraire dans ce genre pour le moment.",
     "budget": "Budget indicatif (par personne)",
+    "gmap": "Voir sur Google Maps",
     "budgetTentative": "Provisoire・à confirmer",
     "rain": "Alternative en cas de pluie・mauvais temps",
     "stay": "Étape d'environ {n} min",
@@ -16961,6 +17064,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} Route(n)",
     "empty": "Noch keine Routen in diesem Genre.",
     "budget": "Budgetrahmen (pro Person)",
+    "gmap": "Auf Google Maps ansehen",
     "budgetTentative": "Vorläufig・zu bestätigen",
     "rain": "Alternative bei Regen・schlechtem Wetter",
     "stay": "Aufenthalt ca. {n} Min.",
@@ -16997,6 +17101,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} itinerario/i",
     "empty": "Nessun itinerario in questo genere per ora.",
     "budget": "Budget indicativo (a persona)",
+    "gmap": "Vedi su Google Maps",
     "budgetTentative": "Provvisorio・da confermare",
     "rain": "Alternativa con pioggia・maltempo",
     "stay": "Sosta di circa {n} min",
@@ -17033,6 +17138,7 @@ const DAY_ROUTE_I18N = {
     "count": "{n} rota(s)",
     "empty": "Ainda não há rotas neste género.",
     "budget": "Orçamento indicativo (por pessoa)",
+    "gmap": "Ver no Google Maps",
     "budgetTentative": "Provisório・a confirmar",
     "rain": "Alternativa com chuva・mau tempo",
     "stay": "Paragem de aprox. {n} min",
@@ -17220,8 +17326,9 @@ if(typeof module!=="undefined"){module.exports={summarizeMock,runTests};if(requi
 
   // 店舗・茶屋・食事セクション（既存の行程リスト／宿泊送客枠と同じ
   // 見出し＋ muted 注記＋リストのスタイル。順序はデータ＝行程順でランキングではない）
-  function shopsHtml(route, byRoute) {
+  function shopsHtml(route, byRoute, t) {
     const entries = (byRoute && byRoute[route.id]) || [];
+    const gmapLabel = t && t("gmap") !== "gmap" ? t("gmap") : "Googleマップで見る";
     const items = [];
     for (const e of entries) {
       for (const s of e.shops || []) {
@@ -17229,6 +17336,12 @@ if(typeof module!=="undefined"){module.exports={summarizeMock,runTests};if(requi
         const nameHtml = url
           ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`
           : esc(s.name);
+        // Googleマップ（Googleビジネスプロフィール）へのリンク。URLは店舗プロフィールを
+        // 捏造せず公式検索スキーム（api=1&query=店舗名＋地域）で組み立てる。口コミ・評価は
+        // サイト側に転載せず、リンク先で見てもらう形に留める（2026-12-31 nori指示）
+        const gmap = typeof s.gmapQuery === "string" && s.gmapQuery
+          ? ` <a class="gmap-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.gmapQuery)}" target="_blank" rel="noopener noreferrer">📍 ${esc(gmapLabel)}</a>`
+          : "";
         const meta = [s.category, s.area].filter(Boolean).map(esc).join(" ／ ");
         const spec = s.specialty ? `<br><span class="muted">${esc(s.specialty)}</span>` : "";
         const spot = e.spotName ? `<span class="muted">（${esc(e.spotName)}）</span> ` : "";
@@ -17240,12 +17353,12 @@ if(typeof module!=="undefined"){module.exports={summarizeMock,runTests};if(requi
             `${s.hours && s.closed ? "<br>" : ""}${s.closed ? `休み: ${esc(s.closed)}` : ""}` +
             `${s.checkedAt ? `<br>（${esc(s.checkedAt)}確認。最新は公式サイトで）` : ""}</p></details>`
           : "";
-        items.push(`<li>${spot}<strong>${nameHtml}</strong>${meta ? ` <span class="muted">${meta}</span>` : ""}${spec}${when}</li>`);
+        items.push(`<li>${spot}<strong>${nameHtml}</strong>${meta ? ` <span class="muted">${meta}</span>` : ""}${gmap}${spec}${when}</li>`);
       }
     }
     if (!items.length) return "";
     return `<div class="route-shops"><h4>🍵 近くの店舗・茶屋・食事</h4>` +
-      `<p class="muted">店舗名から公式サイトへリンクしています。営業時間・定休日・料金は最新情報を公式サイトで確認してください。表示順は行程順で、ランキングではありません。</p>` +
+      `<p class="muted">店舗名から公式サイトへリンクしています。📍のリンクからはGoogleマップで場所・営業時間・口コミも確認できます。営業時間・定休日・料金は最新情報を公式サイトで確認してください。表示順は行程順で、ランキングではありません。</p>` +
       `<ul style="margin:8px 0;padding-left:22px">${items.join("")}</ul></div>`;
   }
 
@@ -17761,7 +17874,7 @@ if(typeof module!=="undefined"){module.exports={summarizeMock,runTests};if(requi
         <span class="pr">${esc(t("budgetTentative"))}</span><br>
         <span class="muted">${esc(budget.note || "")}</span></p>
       <ol style="margin:8px 0;padding-left:22px">${spots}</ol>
-      ${shopsHtml(route, ctx.shopsByRoute)}
+      ${shopsHtml(route, ctx.shopsByRoute, ctx.t)}
       ${photoSpotsHtml(route, ctx.photoByRoute, ctx.lang)}
       <p><strong>${esc(t("rain"))}:</strong> ${esc(route.rainAlt || "")}</p>
       ${route.seasonNote ? `<p><strong>季節条件:</strong> ${esc(route.seasonNote)}</p>` : ""}
