@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eventshare-nori.github.io/my-japan-trip/sitemap.xml
