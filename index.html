@@ -3154,6 +3154,7 @@ function makeSpot(s, routeDays) {
     timeLabel: timed ? null : (s.timeLabel || s.t || null),
     stayMin: s.m, icon: s.i, name, desc, tip,
     url: /^https?:\/\/[^\s"'<>]+$/.test(rawUrl) ? rawUrl : null,
+    gmapQuery: typeof s.g === "string" && s.g ? s.g : null,
     next: s.x ? { mode: s.x[0], min: s.x[1] } : null, check: true,
     // desc/tip が著述でなくローカライズ文型（型文）の言語。安全文は型文に
     // 含まれないため、integrity はここを見て「12言語で消える」ことを出す。
@@ -3332,7 +3333,7 @@ NEW_ROUTES.push(makeRoute({
   tags:["onsen","nature"],segments:[["beppu",2],["yufuin",1],["kurokawa",1],["aso",1],["unzen",1]],
   spots:[
     {d:1,t:"11:00",m:480,i:"♨️",n:["別府・地獄めぐり","Beppu: Hells tour","別府・地獄巡遊","别府・地狱巡游","벳푸·지옥 순례"],de:["大分空港／別府駅から鉄輪へ。7つの地獄と地獄蒸し。宿泊は別府。","From Oita Airport/Beppu Station to Kannawa: seven hells and steam cooking. Night in Beppu."],ti:["予算目安（1人）18,000〜34,000円。共通観覧券・営業時間は要確認。","Budget guide ¥18,000–34,000. Check common ticket and hours."],kw:["hells","steam"],b:"¥18,000–34,000",r:"lodging",s:"beppu",x:["bus",25]},
-    {d:2,t:"09:00",m:540,i:"🛁",n:["別府八湯・竹瓦温泉と砂湯","Beppu's eight districts, Takegawara & sand bath","別府八湯・竹瓦溫泉與砂湯","别府八汤・竹瓦温泉与砂汤","벳푸 팔탕·다케가와라 온천과 모래찜질"],de:["市営温泉の名湯と砂湯体験、温泉マナーを守ってゆっくり。宿泊は別府。","City-run classic baths and a sand bath, observing onsen manners. Night in Beppu."],ti:["予算目安（1人）14,000〜30,000円。砂湯の受付・刺青可否は施設ごとに要確認。","Budget guide ¥14,000–30,000. Check sand-bath reception and tattoo policy per facility."],kw:["onsen","manners"],b:"¥14,000–30,000",r:"early",s:"beppu",x:["bus",60]},
+    {d:2,t:"09:00",m:540,i:"🛁",n:["別府八湯・竹瓦温泉と砂湯","Beppu's eight districts, Takegawara & sand bath","別府八湯・竹瓦溫泉與砂湯","别府八汤・竹瓦温泉与砂汤","벳푸 팔탕·다케가와라 온천과 모래찜질"],de:["市営温泉の名湯と砂湯体験、温泉マナーを守ってゆっくり。宿泊は別府。","City-run classic baths and a sand bath, observing onsen manners. Night in Beppu."],ti:["予算目安（1人）14,000〜30,000円。砂湯の受付・刺青可否は施設ごとに要確認。","Budget guide ¥14,000–30,000. Check sand-bath reception and tattoo policy per facility."],kw:["onsen","manners"],b:"¥14,000–30,000",r:"early",s:"beppu",x:["bus",60],g:"竹瓦温泉 元町 別府"},
     {d:3,t:"09:00",m:540,i:"🌅",n:["由布院・湯の坪街道と金鱗湖","Yufuin: Yunotsubo Street & Lake Kinrin","由布院・湯之坪街道與金鱗湖","由布院・汤之坪街道与金鳞湖","유후인·유노쓰보 거리와 긴린코"],de:["バスで由布院へ。散策と露天風呂、朝霧の金鱗湖に備える。宿泊は由布院。","Bus to Yufuin for strolling and open-air baths; stay for Lake Kinrin's morning mist. Night in Yufuin."],ti:["予算目安（1人）20,000〜40,000円。バス時刻・宿の夕食時刻は要確認。","Budget guide ¥20,000–40,000. Check bus times and inn dinner time."],kw:["lake","onsen"],b:"¥20,000–40,000",r:"lodging",s:"yufuin",x:["bus",90]},
     {d:4,t:"09:00",m:480,i:"🌿",n:["黒川温泉・入湯手形","Kurokawa Onsen bathing pass","黑川溫泉・入湯手形","黑川温泉・入汤手形","구로카와 온천·입욕 수형"],de:["山あいの温泉街で露天風呂めぐり。静かな夜を楽しむ。宿泊は黒川。","Open-air bath hopping in a mountain onsen village and a quiet night. Night in Kurokawa."],ti:["予算目安（1人）22,000〜42,000円。入湯手形の料金・対象施設は要確認。","Budget guide ¥22,000–42,000. Check pass price and participating inns."],kw:["onsen","village"],b:"¥22,000–42,000",r:"lodging",s:"kurokawa",x:["bus",60]},
     {d:5,t:"09:00",m:540,i:"🌋",n:["草千里ヶ浜など阿蘇山上エリア（中岳火口見学は含めません）","Mt. Aso summit area such as Kusasenrigahama (Nakadake crater viewing is not included)","草千里濱等阿蘇山上地區（不包含中岳火口見學）","草千里滨等阿苏山上地区（不包含中岳火口见学）","구사센리가하마 등 아소산 정상 일대(나카다케 화구 견학은 포함하지 않습니다)"],de:["大草原とカルデラの絶景。中岳火口見学は行程に含めていません。規制の詳細はルート冒頭の注意を見て、出発当日に公式情報を必ず確認してください。宿泊は阿蘇。","Vast grasslands and caldera views. Nakadake crater viewing is not part of this itinerary. See the notice at the top of this route for the restrictions, and check the official information on the day you go. Night in Aso."],ti:["予算目安（1人）18,000〜34,000円。火口規制・バス運行は当日要確認。","Budget guide ¥18,000–34,000. Check crater restrictions and buses on the day."],kw:["volcano","nature"],b:"¥18,000–34,000",r:"early",s:"aso",x:["bus",180]},
@@ -3349,7 +3350,7 @@ NEW_ROUTES.push(makeRoute({
     {d:2,t:"10:00",m:540,i:"🍜",n:["東京・ラーメンと下町グルメ","Tokyo: ramen & old-town flavors","東京・拉麵與下町美食","东京・拉面与下町美食","도쿄·라멘과 시타마치 미식"],de:["名店ラーメン、浅草の天ぷら・甘味を食べ歩く。宿泊は東京。","Famous ramen, Asakusa tempura and sweets crawl. Night in Tokyo."],ti:["予算目安（1人）14,000〜28,000円。行列・予約制の店は要確認。","Budget guide ¥14,000–28,000. Check queues/reservation-only shops."],kw:["ramen","streetfood"],b:"¥14,000–28,000",r:"early",s:"tokyo",x:["train",100]},
     {d:3,t:"10:00",m:540,i:"🍱",n:["名古屋・ひつまぶしと味噌文化","Nagoya: hitsumabushi & miso culture","名古屋・鰻魚三吃與味噌文化","名古屋・鳗鱼三吃与味噌文化","나고야·히쓰마부시와 미소 문화"],de:["新幹線で名古屋へ。ひつまぶし、味噌カツ、手羽先を制覇。宿泊は名古屋。","Shinkansen to Nagoya for hitsumabushi eel, miso katsu and chicken wings. Night in Nagoya."],ti:["予算目安（1人）20,000〜36,000円。人気店の予約可否は要確認。","Budget guide ¥20,000–36,000. Check whether popular shops take reservations."],kw:["streetfood","history"],b:"¥20,000–36,000",r:"train",s:"nagoya",x:["train",50]},
     {d:4,t:"10:00",m:540,i:"🐙",n:["大阪・食い倒れ（道頓堀／黒門）","Osaka food crawl (Dotonbori/Kuromon)","大阪・吃倒（道頓堀／黑門）","大阪・吃倒（道顿堀/黑门）","오사카·먹방(도톤보리/구로몬)"],de:["たこ焼き・お好み焼き・串カツを少しずつ。宿泊は大阪。","Small portions of takoyaki, okonomiyaki and kushikatsu. Night in Osaka."],ti:["予算目安（1人）16,000〜30,000円。市場の営業時間は要確認。","Budget guide ¥16,000–30,000. Check market hours."],kw:["streetfood","market"],b:"¥16,000–30,000",r:"lodging",s:"osaka",x:["train",90]},
-    {d:5,t:"09:00",m:540,i:"🦪",n:["広島・お好み焼きと宮島の牡蠣","Hiroshima: okonomiyaki & Miyajima oysters","廣島・廣島燒與宮島牡蠣","广岛・广岛烧与宫岛牡蛎","히로시마·오코노미야키와 미야지마 굴"],de:["新幹線で広島へ。厳島神社と牡蠣、夜はお好み村。宿泊は広島。","Shinkansen to Hiroshima: Itsukushima Shrine, oysters, okonomiyaki village at night. Night in Hiroshima."],ti:["予算目安（1人）20,000〜36,000円。フェリー時刻・潮位は要確認。","Budget guide ¥20,000–36,000. Check ferry times and tide."],kw:["seafood","shrine"],b:"¥20,000–36,000",r:"ferry",s:"hiroshima",x:["train",70]},
+    {d:5,t:"09:00",m:540,i:"🦪",n:["広島・お好み焼きと宮島の牡蠣","Hiroshima: okonomiyaki & Miyajima oysters","廣島・廣島燒與宮島牡蠣","广岛・广岛烧与宫岛牡蛎","히로시마·오코노미야키와 미야지마 굴"],de:["新幹線で広島へ。厳島神社と牡蠣、夜はお好み村。宿泊は広島。","Shinkansen to Hiroshima: Itsukushima Shrine, oysters, okonomiyaki village at night. Night in Hiroshima."],ti:["予算目安（1人）20,000〜36,000円。フェリー時刻・潮位は要確認。","Budget guide ¥20,000–36,000. Check ferry times and tide."],kw:["seafood","shrine"],b:"¥20,000–36,000",r:"ferry",s:"hiroshima",x:["train",70],g:"お好み村 新天地 広島"},
     {d:6,t:"10:00",m:540,i:"🍜",n:["福岡・屋台と豚骨ラーメン","Fukuoka: yatai stalls & tonkotsu ramen","福岡・屋台與豚骨拉麵","福冈・屋台与豚骨拉面","후쿠오카·포장마차와 돈코쓰 라멘"],de:["新幹線で博多へ。中洲の屋台で焼きラーメン・餃子。宿泊は福岡。","Shinkansen to Hakata; Nakasu yatai stalls for yaki-ramen and gyoza. Night in Fukuoka."],ti:["予算目安（1人）18,000〜32,000円。屋台の営業・支払い方法は要確認。","Budget guide ¥18,000–32,000. Check stall hours and payment methods."],kw:["ramen","nightlife"],b:"¥18,000–32,000",r:"train",s:"fukuoka",x:["train",15]},
     {d:7,t:"10:00",m:300,i:"✈️",n:["福岡・太宰府／市場から帰路","Fukuoka: Dazaifu/market, then home","福岡・太宰府／市場後返程","福冈・太宰府/市场后返程","후쿠오카·다자이후/시장 후 귀가"],de:["太宰府天満宮と梅ヶ枝餅、または柳橋連合市場で締め。福岡空港へ。","Dazaifu Tenmangu and umegae mochi, or Yanagibashi Market, then Fukuoka Airport."],ti:["予算目安（1人）8,000〜18,000円。空港アクセスは要確認。","Budget guide ¥8,000–18,000. Check airport access."],kw:["shrine","sweets"],b:"¥8,000–18,000",r:"train",s:"fukuoka",x:null},
   ]}));
@@ -3529,6 +3530,46 @@ globalThis.TOURISM_ROUTE_GENERATORS = Object.freeze({ makeSpot, makeRoute, cityO
 // 47都道府県データ（調査_47都道府県おすすめ_2026-12-12.md から抽出・要約。スポット名等は日本語中心、料金・営業時間は公式再確認）
 const PREFECTURES = [{"id": "hokkaido", "region": "hokkaido-tohoku", "name": {"ja": "北海道", "en": "Hokkaido"}, "spots": ["札幌", "小樽", "函館", "富良野・美瑛", "知床・大雪山系"], "food": ["海鮮丼・寿司・カニ・ウニなど、港町ごとの魚介。", "札幌味噌ラーメン、スープカレー、ジンギスカン。", "乳製品・スイーツ（ソフトクリーム、チーズケーキなど）。"], "season": "6〜8月：涼しく花・緑・ドライブ向き。富良野・美瑛は夏が中心。", "hub": "新千歳空港（札幌圏）、札幌駅、函館空港・新函館北斗駅、旭川空港、女満別空港、釧路空港。", "url": "https://www.visit-hokkaido.jp/"}, {"id": "aomori", "region": "hokkaido-tohoku", "name": {"ja": "青森県", "en": "Aomori"}, "spots": ["弘前公園・弘前城", "奥入瀬渓流・十和田湖", "三内丸山遺跡・青森県立美術館", "ねぶたの家 ワ・ラッセ", "白神山地・十二湖"], "food": ["りんご（生食、アップルパイ、シードル）。弘前はりんごの産地として知られる。", "大間まぐろ、ホタテ貝焼き味噌、のっけ丼など海の幸。", "青森生姜味噌おでん、十和田バラ焼き、八戸らーめんなど地域ごとの味。"], "season": "4月下旬〜5月：弘前の桜。", "hub": "新青森駅、青森駅、弘前駅、八戸駅、青森空港、三沢空港。", "url": "https://aomori-tourism.com/theme/teiban(seikan)/list_1_0________.html"}, {"id": "iwate", "region": "hokkaido-tohoku", "name": {"ja": "岩手県", "en": "Iwate"}, "spots": ["平泉（中尊寺・毛越寺）", "盛岡", "三陸海岸（浄土ヶ浜・北山崎など）", "龍泉洞", "御所野遺跡・久慈周辺"], "food": ["盛岡三大麺", "三陸の海鮮（ウニ、牡蠣、わかめなど季節もの）。", "ひっつみ、前沢牛、短角牛など内陸の郷土食と肉料理。"], "season": "4〜5月：桜と新緑、平泉・盛岡散策向き。", "hub": "盛岡駅（東北・秋田新幹線）、一ノ関駅、新花巻駅、いわて花巻空港、宮古駅、久慈駅。", "url": "https://iwatetabi.jp/"}, {"id": "miyagi", "region": "hokkaido-tohoku", "name": {"ja": "宮城県", "en": "Miyagi"}, "spots": ["松島", "仙台市内", "秋保温泉・秋保大滝", "蔵王（宮城側）", "石巻・女川・南三陸・気仙沼"], "food": ["牛たん焼き（仙台名物として定着）。", "ずんだ餅・ずんだシェイクなど枝豆スイーツ。", "松島・三陸の牡蠣、ホヤ、寿司、はらこ飯、ほっきめしなど季節の海鮮・郷土飯。"], "season": "4月：桜（一目千本桜など県南も含む）。", "hub": "仙台駅（東北新幹線）、仙台空港、松島海岸駅、本塩釜駅、石巻駅、気仙沼駅。", "url": "https://www.miyagi-kankou.or.jp/"}, {"id": "akita", "region": "hokkaido-tohoku", "name": {"ja": "秋田県", "en": "Akita"}, "spots": ["角館", "田沢湖・乳頭温泉郷", "男鹿半島（なまはげ館・男鹿真山伝承館）", "白神山地（秋田側）・十和田湖", "秋田市内"], "food": ["きりたんぽ鍋、だまこ鍋（比内地鶏の出汁が定番）。", "稲庭うどん（細く滑らかな乾麺）。", "ハタハタ、じゅんさい、日本酒、ババヘラアイスなど季節・地域の味。"], "season": "4月下旬〜5月：角館の桜、新緑。", "hub": "秋田駅（秋田新幹線）、秋田空港、大館能代空港、角館駅、田沢湖駅、男鹿駅。", "url": "https://akita-fun.jp/"}, {"id": "yamagata", "region": "hokkaido-tohoku", "name": {"ja": "山形県", "en": "Yamagata"}, "spots": ["山寺（立石寺）", "銀山温泉", "蔵王温泉・樹氷", "出羽三山（羽黒山・月山・湯殿山）", "最上川舟下り・庄内（酒田・鶴岡）"], "food": ["さくらんぼ（6月上旬〜7月中旬頃がさくらんぼ狩りの目安）、ラ・フランスなど果物。", "米沢牛、芋煮（地域で牛肉・醤油／豚肉・味噌など味付けが異なる）。", "そば、冷たい肉そば、地域ごとのラーメン、玉こんにゃく、地酒。"], "season": "6〜7月：さくらんぼと新緑。", "hub": "山形駅（山形新幹線）、米沢駅、新庄駅、鶴岡駅、酒田駅、山形空港、庄内空港。", "url": "https://yamagatakanko.com/features/detail_570.html"}, {"id": "fukushima", "region": "hokkaido-tohoku", "name": {"ja": "福島県", "en": "Fukushima"}, "spots": ["鶴ヶ城（会津若松城）・七日町通り", "大内宿", "五色沼・裏磐梯、猪苗代湖", "さざえ堂", "いわき（アクアマリンふくしま等）・相馬野馬追のエリア"], "food": ["喜多方ラーメン（朝から開く店もある地域文化）、白河ラーメン。", "会津のソースカツ丼、大内宿のねぎそば（ネギを箸代わりに使う名物）。", "桃をはじめとする果物、日本酒、海側の魚介。"], "season": "4月：鶴ヶ城や三春滝桜など桜の季節。", "hub": "福島駅・郡山駅（東北新幹線）、会津若松駅、喜多方駅、猪苗代駅、いわき駅、福島空港。", "url": "https://www.tif.ne.jp/jp/welcome.html"}, {"id": "ibaraki", "region": "kanto", "name": {"ja": "茨城県", "en": "Ibaraki"}, "spots": ["国営ひたち海浜公園（ひたちなか市）", "偕楽園（水戸市）", "袋田の滝（大子町）", "大洗・那珂湊エリア", "鹿島神宮・牛久大仏・霞ヶ浦周辺"], "food": ["常陸牛", "あんこう鍋・海鮮", "水戸納豆、ほしいも、常陸秋そば"], "season": "春（ネモフィラ・梅の終盤以降の花）、秋（コキア・紅葉・栗や梨などの実り）、冬（あんこう・氷瀑の可能性）。夏は海水浴と祭りが中心だが暑さ対策が必要。", "hub": "水戸駅、勝田駅、土浦駅、茨城空港。東京駅方面からは常磐線特急が軸になる。", "url": "https://www.ibarakiguide.jp/"}, {"id": "tochigi", "region": "kanto", "name": {"ja": "栃木県", "en": "Tochigi"}, "spots": ["日光の社寺（日光東照宮・輪王寺・二荒山神社）", "中禅寺湖・華厳滝・奥日光", "鬼怒川温泉・川治温泉", "那須高原", "あしかがフラワーパーク／大谷資料館"], "food": ["宇都宮餃子", "日光ゆば", "佐野ラーメン／とちぎのいちご"], "season": "春（桜・藤）、夏（奥日光・那須の避暑）、秋（日光・那須の紅葉）、冬（温泉・雪景色・イルミネーション）。紅葉期の日光は特に混雑しやすい。", "hub": "宇都宮駅、東武日光駅／JR日光駅、鬼怒川温泉駅、那須塩原駅。東京方面からは新幹線と東武線の両系統がある。", "url": "https://www.tochigiji.or.jp/"}, {"id": "gunma", "region": "kanto", "name": {"ja": "群馬県", "en": "Gunma"}, "spots": ["草津温泉", "伊香保温泉", "富岡製糸場", "尾瀬", "みなかみ・四万・万座などの温泉／榛名・赤城・妙義"], "food": ["水沢うどん", "おっきりこみ・焼きまんじゅう", "上州和牛・下仁田ねぎなどの県産食材"], "season": "春〜秋（尾瀬・高原・温泉街散策）、秋（紅葉と温泉）、冬（スキーと雪見温泉）。尾瀬は雪解け後の短いシーズンに集中する。", "hub": "高崎駅、前橋駅、渋川駅、長野原草津口駅、上毛高原駅。温泉地の多くは駅からバス移動になる。", "url": "https://gunma-kanko.jp/"}, {"id": "saitama", "region": "kanto", "name": {"ja": "埼玉県", "en": "Saitama"}, "spots": ["川越（蔵造りの町並み・時の鐘・喜多院・川越氷川神社）", "秩父・長瀞", "大宮（鉄道博物館・大宮盆栽村・氷川神社周辺）", "飯能（メッツァ／ムーミンバレーパーク周辺・あけぼの子どもの森公園）", "首都圏外郭放水路（春日部）・さきたま古墳群（行田）"], "food": ["川越のうなぎ／さつまいもスイーツ", "武蔵野うどん（肉汁うどん）", "秩父の豚みそ丼・わらじかつ丼"], "season": "春（桜・芝桜）、初夏（新緑の秩父・長瀞）、秋（紅葉・祭り）、冬（秩父夜祭の時期やイルミネーション）。夏は熊谷方面など内陸の暑さに注意。", "hub": "大宮駅、川越駅／本川越駅、西武秩父駅、熊谷駅。東京近郊のため日帰り圏として組み立てやすい。", "url": "https://chocotabi-saitama.jp/gourmet/?sort_order=near"}, {"id": "chiba", "region": "kanto", "name": {"ja": "千葉県", "en": "Chiba"}, "spots": ["成田山新勝寺と表参道", "房総半島南部（館山・南房総・鴨川・勝浦）", "鋸山・養老渓谷・マザー牧場", "佐原・佐倉", "浦安・幕張・千葉みなと周辺"], "food": ["なめろう・さんが焼き", "成田のうなぎ", "勝浦タンタンメン／落花生・梨・びわ"], "season": "春（花畑・いちご）、夏（海水浴・マリンレジャー）、秋（紅葉・実り）、冬（温暖な南房総の花と温泉）。台風期は海・交通の最新情報を確認する。", "hub": "成田空港、千葉駅、木更津駅、館山駅、勝浦駅。房総南部は鉄道本数が限られる区間がある。", "url": "https://maruchiba.jp/"}, {"id": "tokyo", "region": "kanto", "name": {"ja": "東京都", "en": "Tokyo"}, "spots": ["浅草（浅草寺・仲見世・隅田川）", "渋谷・原宿・明治神宮", "新宿", "上野・秋葉原", "皇居周辺・銀座・東京駅／高尾山・奥多摩"], "food": ["寿司・天ぷら・うなぎなど江戸の食", "ラーメン・そば・もんじゃ焼き", "世界各国の料理と食の多様性対応"], "season": "春（桜：3月下旬〜4月上旬が目安）、秋（紅葉：都心は11月中旬〜12月上旬が目安）、冬（イルミネーションと澄んだ空気）。夏は高温多湿で、屋内施設と休憩を多めに入れる。", "hub": "東京駅、新宿駅、渋谷駅、上野駅、羽田空港、成田空港（千葉県）。ICカードと路線図アプリの利用が前提になる。", "url": "https://www.gotokyo.org/jp/"}, {"id": "kanagawa", "region": "kanto", "name": {"ja": "神奈川県", "en": "Kanagawa"}, "spots": ["横浜みなとみらい・赤レンガ倉庫・山下公園", "横浜中華街", "鎌倉（鶴岡八幡宮・長谷寺・鎌倉大仏・北鎌倉の寺院）", "江の島・湘南海岸", "箱根（芦ノ湖・大涌谷・温泉・美術館）／小田原城"], "food": ["横浜中華街の中華料理・食べ歩き", "湘南しらす・三崎まぐろ・小田原の海鮮とかまぼこ", "横浜家系ラーメン／鎌倉の和菓子・カフェ"], "season": "春（鎌倉・横浜の桜）、初夏（鎌倉のあじさい）、夏（湘南の海）、秋（箱根の紅葉と富士山の眺望）、冬（澄んだ空気の富士山・夜景）。あじさい期と連休の鎌倉・江の島は混雑する。", "hub": "横浜駅、桜木町駅、鎌倉駅、藤沢駅、小田原駅、箱根湯本駅。私鉄の周遊きっぷ類は条件を確認して使う。", "url": "https://www.kanagawa-kankou.or.jp/"}, {"id": "niigata", "region": "chubu", "name": {"ja": "新潟県", "en": "Niigata"}, "spots": ["佐渡島", "清津峡", "越後湯沢・魚沼", "寺泊魚の市場通り", "新潟市"], "food": ["へぎそば（布海苔つなぎ）", "南魚沼産コシヒカリと日本海の海鮮丼", "長岡生姜醤油ラーメン"], "season": "春〜秋は佐渡・清津峡、冬は湯沢・妙高のスキーと雪景色。清津峡は繁忙期に事前予約制になる場合がある。", "hub": "新潟駅（上越新幹線）、越後湯沢駅、佐渡汽船 新潟港／直江津港、新潟空港", "url": "https://niigata-kankou.or.jp/course/detail_22.html"}, {"id": "toyama", "region": "chubu", "name": {"ja": "富山県", "en": "Toyama"}, "spots": ["立山黒部アルペンルート", "五箇山合掌造り集落", "黒部峡谷トロッコ電車・宇奈月温泉", "富山市岩瀬", "雨晴海岸・氷見"], "food": ["富山湾鮨（白えび・寒ブリ・ホタルイカ等、季節で替わる）", "白えび天そば", "富山ブラックラーメン・ます寿し"], "season": "4月中旬〜11月末のアルペンルート開通期（雪の大谷は春）、冬は寒ブリと雪景色、初夏はホタルイカ・白えび。", "hub": "富山駅（北陸新幹線）、黒部宇奈月温泉駅、高岡駅、富山空港", "url": "https://www.info-toyama.com/itineraries"}, {"id": "ishikawa", "region": "chubu", "name": {"ja": "石川県", "en": "Ishikawa"}, "spots": ["金沢", "加賀温泉郷", "能登", "白山麓"], "food": ["海鮮丼・寿司（近江町市場、冬は香箱ガニ等）", "加賀料理・治部煮", "金沢おでん／能登丼"], "season": "春の桜・秋の紅葉の兼六園、冬の雪吊りとカニ。週末は金沢中心部が混雑しやすく平日が巡りやすい。", "hub": "金沢駅（北陸新幹線）、小松空港、能登空港（運航状況要確認）", "url": "https://www.hot-ishikawa.jp/index.html"}, {"id": "fukui", "region": "chubu", "name": {"ja": "福井県", "en": "Fukui"}, "spots": ["福井県立恐竜博物館", "大本山永平寺", "東尋坊", "一乗谷朝倉氏遺跡", "あわら温泉"], "food": ["越前がに（11月6日解禁が目安）", "越前おろしそば", "ソースかつ丼"], "season": "秋〜冬は越前がにと紅葉、春〜夏は東尋坊・若狭の海と恐竜博物館（通年・雨天可）。", "hub": "福井駅（北陸新幹線・ハピラインふくい）、芦原温泉駅、敦賀駅", "url": "https://www.fuku-e.com/course/detail_1.html"}, {"id": "yamanashi", "region": "chubu", "name": {"ja": "山梨県", "en": "Yamanashi"}, "spots": ["富士山・河口湖", "新倉山浅間公園", "昇仙峡", "清里高原", "甲府"], "food": ["ほうとう", "吉田のうどん", "甲州ワイン・桃・ぶどう（季節の果物）"], "season": "春は桜と富士山、夏は富士登山期（7月上旬〜9月上旬頃）と果物、秋は紅葉とぶどう、冬は澄んだ空気で富士山が見えやすい。", "hub": "河口湖駅（富士急行）、甲府駅（JR中央線）、大月駅乗り換え、富士山五合目バス", "url": "https://www.yamanashi-kankou.jp/special/spring_kawaguchiko_mc.html"}, {"id": "nagano", "region": "chubu", "name": {"ja": "長野県", "en": "Nagano"}, "spots": ["上高地", "軽井沢", "松本城・安曇野", "善光寺・戸隠", "白馬・野沢温泉"], "food": ["信州そば", "おやき", "山賊焼"], "season": "上高地は開山期の春〜秋（夏は避暑、秋は紅葉）、冬は白馬・野沢・志賀高原のスキー、春は桜と残雪のアルプス。", "hub": "長野駅・軽井沢駅（北陸新幹線）、松本駅（特急あずさ）、信州まつもと空港", "url": "https://www.go-nagano.net/nature-and-outdoors/id22961"}, {"id": "gifu", "region": "chubu", "name": {"ja": "岐阜県", "en": "Gifu"}, "spots": ["白川郷合掌造り集落", "飛騨高山", "下呂温泉", "岐阜城・長良川", "奥飛騨温泉郷・新穂高"], "food": ["飛騨牛", "高山ラーメン（中華そば）", "朴葉味噌・漬物ステーキ"], "season": "冬の雪の白川郷・高山（ライトアップは完全事前予約制の場合あり）、春の桜・秋の紅葉、夏は奥飛騨・長良川。", "hub": "高山駅（JR高山線・特急ひだ）、岐阜駅、白川郷バスターミナル（金沢・高山・名古屋からバス）", "url": "https://www.kankou-gifu.jp/article/detail_234.html"}, {"id": "shizuoka", "region": "chubu", "name": {"ja": "静岡県", "en": "Shizuoka"}, "spots": ["富士山眺望", "伊豆半島", "浜名湖・浜松", "静岡市", "茶畑"], "food": ["桜えび・しらす", "うなぎ（浜名湖・三島）", "静岡おでん・富士宮やきそば"], "season": "冬〜春は富士山が見えやすく、いちご狩り・桜えび漁期（春・秋）、夏は伊豆の海と温泉、秋は茶・みかん。", "hub": "静岡駅・浜松駅・熱海駅・三島駅（東海道新幹線）、富士山静岡空港", "url": "https://hellonavi.jp/feature/food"}, {"id": "aichi", "region": "chubu", "name": {"ja": "愛知県", "en": "Aichi"}, "spots": ["名古屋城・本丸御殿", "大須商店街・熱田神宮", "ジブリパーク", "国宝犬山城・博物館明治村", "トヨタ産業技術記念館"], "food": ["ひつまぶし", "味噌煮込みうどん・きしめん", "味噌カツ"], "season": "春の桜（名古屋城・犬山城）、秋の香嵐渓紅葉、通年でジブリパーク・産業観光・名古屋めし。夏は暑さ対策を。", "hub": "名古屋駅（東海道新幹線）、中部国際空港（セントレア）、金山駅", "url": "https://aichinow.pref.aichi.jp/modelcourse/detail/151/"}, {"id": "mie", "region": "kinki", "name": {"ja": "三重県", "en": "Mie"}, "spots": ["伊勢神宮（内宮・外宮）とおはらい町・おかげ横丁", "鳥羽・志摩（英虞湾、横山展望台、鳥羽水族館、ミキモト真珠島）", "熊野古道伊勢路・東紀州（鬼ヶ城、七里御浜、丸山千枚田など）", "伊賀（忍者体験、赤目四十八滝）", "北勢（なばなの里、鈴鹿サーキット、ナガシマスパーランド）"], "food": ["松阪牛", "伊勢海老・アワビ・牡蠣など伊勢志摩の海鮮", "伊勢うどん・赤福餅など参宮グルメ"], "season": "春と秋が歩きやすい。伊勢海老や牡蠣など海鮮は旬が異なるため、目的の食材に合わせて時期を選ぶ。夏は海・水族館、冬は温泉と牡蠣が組み合わせやすい。年末年始や連休の伊勢神宮周辺は大変混雑する。", "hub": "近鉄・JRの伊勢市駅、宇治山田駅、鳥羽駅、賢島駅、松阪駅、津駅。中部国際空港・名古屋、大阪方面からは近鉄特急やJRが軸。東紀州・熊野方面は本数が限られるため事前確認が必須。", "url": "https://www.kankomie.or.jp/"}, {"id": "shiga", "region": "kinki", "name": {"ja": "滋賀県", "en": "Shiga"}, "spots": ["琵琶湖と大津（大津港、比叡山延暦寺、三井寺、日吉大社、石山寺）", "彦根城と城下町", "近江八幡（八幡堀、近江商人の町並み）", "長浜・湖北（黒壁スクエア周辺、長浜城跡、竹生島方面）", "比良・湖西とビワイチ"], "food": ["近江牛", "湖魚・郷土料理（鮒ずし、びわ鱒、鴨鍋など）", "和菓子・地酒・近江の茶"], "season": "春の桜、初夏の新緑、秋の紅葉が寺社と湖畔に映える。夏は湖水浴やサイクリングが楽しめるが暑さ対策が必要。冬は湖北で雪景色が見られる一方、交通への影響に注意する。", "hub": "JR大津駅、膳所駅、近江八幡駅、彦根駅、長浜駅、米原駅（新幹線接続）。京都・大阪からはJR琵琶湖線・湖西線が便利。湖西・湖北の山間部や島への船は本数・天候を確認する。", "url": "https://www.biwako-visitors.jp/"}, {"id": "kyoto", "region": "kinki", "name": {"ja": "京都府", "en": "Kyoto"}, "spots": ["東山・祇園・清水寺周辺", "嵐山・嵯峨野", "伏見稲荷大社と伏見の酒蔵エリア", "金閣寺・北山、銀閣寺・哲学の道など北東部", "宇治（平等院、宇治川、茶の町）と天橋立（宮津市）"], "food": ["京料理・湯豆腐・精進料理", "宇治抹茶と和菓子", "伏見の日本酒と京の食（にしんそば、京漬物など）"], "season": "春の桜と秋の紅葉が最も人気だが、宿泊費と混雑も最大級。初夏の新緑、冬の静かな寺院巡りも魅力がある。夏は蒸し暑く、祇園祭期間は交通規制と人出に注意する。", "hub": "JR京都駅（新幹線・関西空港アクセスの軸）、四条・河原町、嵐山、伏見、宇治、天橋立駅。市内は地下鉄・私鉄・バスを組み合わせ、大きな荷物は預けて手ぶらで回るのが公式にも推奨されている。", "url": "https://ja.kyoto.travel/"}, {"id": "osaka", "region": "kinki", "name": {"ja": "大阪府", "en": "Osaka"}, "spots": ["道頓堀・心斎橋・なんば（ミナミ）", "大阪城公園・大阪城天守閣", "新世界・通天閣、天王寺・あべの", "梅田・中之島（キタ）", "海遊館・ベイエリア、万博記念公園、百舌鳥・古市古墳群"], "food": ["たこ焼き・お好み焼き", "串カツ", "うどん・大阪すし（箱寿司）などだしの味"], "season": "春の桜（大阪城公園など）と秋の行楽シーズンが歩きやすい。夏は天神祭など祭りが魅力だが暑く混雑する。冬はイルミネーションと食巡りが楽しめる。", "hub": "新大阪駅（新幹線）、大阪駅・梅田、なんば、天王寺、関西国際空港。市内は地下鉄・JR・私鉄が発達し、ICカードや周遊パスが便利だが、適用範囲を確認する。", "url": "https://osaka-info.jp/"}, {"id": "hyogo", "region": "kinki", "name": {"ja": "兵庫県", "en": "Hyogo"}, "spots": ["神戸（メリケンパーク、北野異人館、南京町、六甲山）", "姫路城と好古園", "有馬温泉", "城崎温泉と但馬（竹田城跡、玄武洞、出石）", "淡路島・明石"], "food": ["神戸牛・但馬牛", "明石焼", "姫路おでん・アーモンドトースト、城崎・但馬の松葉ガニ"], "season": "春の姫路城の桜、秋の六甲山・有馬・城崎の紅葉が人気。冬は城崎・但馬のカニと温泉が魅力だが雪に注意。夏は神戸・淡路・明石の海辺が楽しめる。", "hub": "新神戸駅・三ノ宮駅、姫路駅、城崎温泉駅、有馬温泉（神戸電鉄・バス）、明石駅。神戸空港、関西空港、大阪からの接続もよい。但馬・淡路はバスや車が便利な場面が多い。", "url": "https://www.hyogo-tourism.jp/index.html"}, {"id": "nara", "region": "kinki", "name": {"ja": "奈良県", "en": "Nara"}, "spots": ["奈良公園・東大寺・春日大社・興福寺", "法隆寺と斑鳩", "飛鳥・橿原・明日香村", "吉野山", "山の辺の道・三輪・長谷寺方面"], "food": ["柿の葉寿司", "三輪そうめん", "茶粥・奈良漬・吉野葛の甘味"], "season": "春は奈良公園と吉野山の桜、秋は紅葉と寺社の行事が魅力。夏は暑いが燈花会などの夜行事がある。冬は比較的静かで、春日若宮おん祭など伝統行事の時期も見どころになる。", "hub": "近鉄奈良駅、JR奈良駅、大和西大寺駅、橿原神宮前駅、吉野駅。京都・大阪からは近鉄とJRが軸。県南部・吉野・十津川方面はバス本数が少なく、移動時間を長めに見る。", "url": "https://yamatoji.nara-kankou.or.jp/003events/"}, {"id": "wakayama", "region": "kinki", "name": {"ja": "和歌山県", "en": "Wakayama"}, "spots": ["高野山", "熊野古道と熊野三山（本宮・速玉・那智）、那智の滝", "白浜（白良浜、三段壁、千畳敷、アドベンチャーワールド）", "和歌山市（和歌山城、紀三井寺、加太・友ヶ島方面）", "勝浦・串本・紀南の海岸"], "food": ["精進料理（高野山）", "和歌山ラーメン、めはり寿司、熊野・紀南の海鮮（マグロなど）", "梅・みかんなど果物"], "season": "春と秋は熊野古道歩きと高野山散策に適する。高野山の紅葉は10月下旬〜11月初旬が目安とされる。夏は白浜の海水浴、冬は温泉と海鮮が魅力。台風期は海岸・山道・船の運休に注意する。", "hub": "和歌山駅、橋本駅・極楽橋駅（高野山）、白浜駅、紀伊田辺駅、紀伊勝浦駅、新宮駅、南紀白浜空港、関西国際空港。県内は南北に長く、特急くろしおやバスの本数確認が欠かせない。", "url": "https://visitwakayama.jp/en/index.html"}, {"id": "tottori", "region": "chugoku-shikoku", "name": {"ja": "鳥取県", "en": "Tottori"}, "spots": ["鳥取砂丘", "砂の美術館", "大山", "水木しげるロード（境港）", "白兎神社・白兎海岸 / 倉吉白壁土蔵群"], "food": ["松葉ガニ・ベニズワイガニ — 冬の主役。境港など日本海側の港町で。", "二十世紀梨・梨ソフト — 砂丘観光後の定番スイーツ。", "牛骨ラーメン / 鳥取和牛・モサエビ・白いか — 地元麺と日本海の海鮮。"], "season": "春〜秋は砂丘・大山の屋外観光向き。夏は砂丘が非常に暑くなるため早朝・夕方が安全。冬はカニと温泉、大山の雪景色が狙い目だが雪道対策が必要。", "hub": "鳥取駅・鳥取空港（東部）、米子駅・米子空港（西部）、倉吉駅（中部）。東西移動は車・特急・高速バスの計画が重要。", "url": "https://www.tottori-guide.jp/"}, {"id": "shimane", "region": "chugoku-shikoku", "name": {"ja": "島根県", "en": "Shimane"}, "spots": ["出雲大社", "松江城・堀川めぐり", "足立美術館", "石見銀山（大森地区）", "隠岐諸島 / 津和野"], "food": ["出雲そば — 割子そばなど、県内各地で食べ比べできる。", "宍道湖のしじみ・松江の和菓子と抹茶 — 城下町の茶文化と合わせる。", "冬のカニ、浜田・隠岐の海鮮（のどぐろ等） — 日本海側の旬。"], "season": "春は松江城の桜、秋は紅葉と出雲の神在月シーズンの雰囲気、冬はカニと温泉。宍道湖の夕日は通年だが天候に左右される。", "hub": "松江駅、出雲市駅、出雲縁結び空港、米子空港（鳥取県側だが松江・安来に近い）。松江〜出雲は一畑電車・バスでも周遊可能。", "url": "https://www.kankou-shimane.com/"}, {"id": "okayama", "region": "chugoku-shikoku", "name": {"ja": "岡山県", "en": "Okayama"}, "spots": ["倉敷美観地区", "岡山後楽園・岡山城", "直島・瀬戸内島旅の入口（宇野港）／鷲羽山・瀬戸大橋", "吉備路（吉備津神社・備中国分寺）", "蒜山高原・湯原温泉（県北）"], "food": ["フルーツ（白桃・マスカット等）とフルーツパフェ — くだもの王国の看板。", "ばら寿司、サワラ・牡蠣など瀬戸内の海鮮 — 郷土寿司と旬の魚。", "デミカツ丼、ひるぜん焼そば、日生カキオコ — エリア別のご当地グルメ。"], "season": "春は後楽園・倉敷の花と新緑、夏は桃、秋はマスカット・紅葉、冬は牡蠣。降水が比較的少なく通年計画しやすいが、夏の暑さ対策は必要。", "hub": "岡山駅（新幹線・在来線の結節点）、倉敷駅、岡山空港。瀬戸内・四国方面への乗り換えにも便利。", "url": "https://www.okayama-kanko.jp/index.html"}, {"id": "hiroshima", "region": "chugoku-shikoku", "name": {"ja": "広島県", "en": "Hiroshima"}, "spots": ["原爆ドーム・平和記念公園・広島平和記念資料館", "宮島・嚴島神社", "尾道", "しまなみ海道", "鞆の浦 / 三段峡 / 大久野島"], "food": ["広島お好み焼 — 薄い生地にキャベツ・麺・卵を重ねるスタイル。店ごとに個性が強い。", "牡蠣 — 焼き・フライ・鍋など。旬は冬が中心。", "あなごめし、もみじ饅頭（揚げもみじ含む）、尾道ラーメン — 宮島・尾道の名物。"], "season": "春は桜、秋は宮島の紅葉、冬は牡蠣。夏は平和記念式典期の混雑と暑さに配慮。しまなみサイクリングは春・秋が快適。", "hub": "広島駅、広島空港、宮島口駅・フェリー、尾道駅。市内は路面電車・バス、宮島はJR＋フェリーが分かりやすい。", "url": "https://dive-hiroshima.com/"}, {"id": "yamaguchi", "region": "chugoku-shikoku", "name": {"ja": "山口県", "en": "Yamaguchi"}, "spots": ["角島大橋・角島", "元乃隅神社", "秋吉台・秋芳洞", "萩城下町・松下村塾", "錦帯橋（岩国）/ 唐戸市場・関門海峡（下関）"], "food": ["ふぐ料理 — 下関を中心に、刺身・鍋・唐揚げなど。専門店で。", "瓦そば — 熱した瓦で焼く茶そば。山口名物として紹介されることが多い。", "唐戸市場の寿司・海鮮、萩の魚、長門の海鮮 — 港ごとの旬。"], "season": "春〜秋は角島・元乃隅の海の色とドライブ向き。夏は海水浴、秋は萩・錦帯橋の紅葉、冬はふぐと温泉。日本海側は冬の風・波に注意。", "hub": "新山口駅、新下関駅・下関駅、岩国駅、山口宇部空港。絶景スポットは車・観光バスツアーが効率的。", "url": "https://yamaguchi-tourism.jp/"}, {"id": "tokushima", "region": "chugoku-shikoku", "name": {"ja": "徳島県", "en": "Tokushima"}, "spots": ["鳴門の渦潮", "大塚国際美術館", "阿波おどり会館・徳島市内", "祖谷渓・かずら橋", "うだつの町並み（美馬市脇町）/ 吉野川"], "food": ["徳島ラーメン — 濃い豚骨醤油に甘辛い豚バラと生卵が定番とされる一杯。", "鳴門鯛・鳴門わかめ・すだち — 潮にもまれた魚と、香りの柑橘。", "なると金時（さつまいも）スイーツ、阿波尾鶏 — 甘い芋と地鶏。"], "season": "渦潮は春・秋の大潮時に迫力が増すとされる。阿波おどりは8月が本番、祖谷は新緑と紅葉、吉野川アクティビティは春〜秋。", "hub": "徳島駅、徳島空港、鳴門（高速バス・車）、大歩危駅（祖谷方面）。関西からは高速バス・車・フェリーの選択肢もある。", "url": "https://www.awanavi.jp/about-site"}, {"id": "kagawa", "region": "chugoku-shikoku", "name": {"ja": "香川県", "en": "Kagawa"}, "spots": ["栗林公園（高松）", "金刀比羅宮（琴平）", "小豆島", "直島・豊島などアートの島", "丸亀城 / 屋島"], "food": ["讃岐うどん — 強いコシ。セルフ店の作法も含めて体験として案内できる。", "骨付鳥 — 丸亀発祥とされる鶏もも肉の豪快な一品。", "オリーブ・醤油・そうめん（小豆島）、和三盆 — 島の食と甘味。"], "season": "春は栗林公園の桜とこんぴら歌舞伎の季節感、秋は紅葉と島旅の快適さ。瀬戸内国際芸術祭開催年は会期に合わせると特別感があるが混雑対策が必要。", "hub": "高松駅・高松港、高松空港、琴平駅。岡山から瀬戸大橋経由の鉄道・車も主要ルート。", "url": "https://www.my-kagawa.jp/"}, {"id": "ehime", "region": "chugoku-shikoku", "name": {"ja": "愛媛県", "en": "Ehime"}, "spots": ["道後温泉（松山）", "松山城", "しまなみ海道（今治〜尾道）", "内子町並み / 大洲", "下灘駅 / 石鎚山"], "food": ["鯛めし — 宇和島式（刺身をタレと卵で）や松山式（炊き込み）など地域差を楽しめる。", "みかん・柑橘とジュース — 品種が多く、季節ごとに味が変わる。", "今治焼豚玉子飯、じゃこ天 — 東予・南予のご当地味。"], "season": "春は松山城の桜、秋は紅葉と柑橘の始まり、冬は温泉と柑橘の最盛期。しまなみサイクリングは春・秋が快適で、夏は熱中症対策が必須。", "hub": "松山駅・松山空港、今治駅、宇和島駅。広島からはフェリー・しまなみ海道、岡山・高松からは鉄道・高速バス。", "url": "https://www.iyokannet.jp/"}, {"id": "kochi", "region": "chugoku-shikoku", "name": {"ja": "高知県", "en": "Kochi"}, "spots": ["桂浜", "高知城・日曜市・ひろめ市場", "四万十川", "仁淀川（仁淀ブルー）", "室戸岬・モネの庭 / 四国カルスト"], "food": ["カツオのたたき（藁焼き） — 塩たたきとタレ、薬味たっぷりで。ひろめ市場でも。", "皿鉢料理・田舎寿司・清水サバ — 宴会文化と山里・港の味。", "芋けんぴ、アイスクリン、ゆず・土佐酒 — 食べ歩きとお土産。"], "season": "春〜秋は川遊び・ドライブ向き。初夏と秋はカツオの旬感が強い。夏はよさこい祭りの熱気がある一方、台風・大雨で川や道路が影響を受けることがある。", "hub": "高知駅、高知龍馬空港、中村駅（四万十方面）。県内周遊は車が便利で、清流エリアはバス本数を確認。", "url": "https://kochi-tabi.jp/"}, {"id": "fukuoka", "region": "kyushu-okinawa", "name": {"ja": "福岡県", "en": "Fukuoka"}, "spots": ["太宰府天満宮と参道— 学問の神として知られる神社と、土産・甘味店が並ぶ参道歩き。", "博多・天神・中洲— 商業と夜の屋台文化を一度に体験できる都市部。", "大濠公園— 市街地近くの大きな池を中心とした散策地。", "門司港レトロ— 港町の歴史的建物を巡るエリア。", "糸島・柳川など近郊エリア— 海辺の景色や川下りで都市滞在に変化を加えられる。"], "food": ["博多ラーメン", "久留米ラーメン", "もつ鍋"], "season": "春（桜・過ごしやすい気温）と秋（紅葉・屋外散策）。冬はイルミネーションと鍋料理、夏は暑さ・湿度対策が必要。", "hub": "福岡空港、博多駅、天神。福岡空港から博多駅へ地下鉄で短時間で移動でき、九州各地への鉄道・高速バスの起点にもなる。北九州側は小倉駅・北九州空港。", "url": "https://www.crossroadfukuoka.jp/course/20001"}, {"id": "saga", "region": "kyushu-okinawa", "name": {"ja": "佐賀県", "en": "Saga"}, "spots": ["吉野ヶ里歴史公園— 弥生時代の集落跡を復元した広大な歴史公園。", "唐津城・虹の松原・呼子— 海辺の城、松林、港町と朝市を組み合わせられる。", "有田・伊万里— 磁器の産地で窯元やギャラリー巡りが中心。", "嬉野温泉・武雄温泉— 泉質の異なる温泉地を滞在型で楽しむ。", "祐徳稲荷神社・鹿島エリア— 朱色の社殿と有明海沿いの景色・酒蔵巡り。"], "food": ["呼子の活イカ", "佐賀牛", "嬉野温泉湯どうふ"], "season": "春（桜・有田陶器市の時期は混雑）、秋（唐津くんち等の祭り・紅葉）。温泉は通年。夏は干潟や海辺が魅力だが暑さに注意。", "hub": "佐賀駅、鳥栖駅（九州内乗換）、九州佐賀国際空港、福岡空港からバス・鉄道。唐津・呼子・有田方面は拠点を分けた方が効率的。", "url": "https://www.asobo-saga.jp/articles/detail/58ebfd45-8e7b-4976-989c-9376e3f4f615"}, {"id": "nagasaki", "region": "kyushu-okinawa", "name": {"ja": "長崎県", "en": "Nagasaki"}, "spots": ["出島・長崎新地中華街— 海外交流の歴史と食文化を街歩きで学べる。", "大浦天主堂・グラバー園— 居留地時代の教会と洋館群。", "眼鏡橋・坂の町並み— 石橋と坂道がつくる長崎らしい景観。", "ハウステンボス— ヨーロッパ風の街並み、花、夜景を楽しむテーマパーク。", "軍艦島（端島）クルーズ、五島・壱岐・対馬などの離島— 上陸可否や船便は天候に左右される。"], "food": ["長崎ちゃんぽん", "皿うどん", "カステラ"], "season": "春・秋の街歩き、冬のランタンフェスティバル時期（混雑注意）。夏は平和学習の意義が大きい一方、暑さと雨への備えが必要。", "hub": "長崎駅、長崎空港、佐世保駅。長崎市内は路面電車が便利。離島は船・航空便の欠航に備え予備日を推奨。", "url": "https://www.nagasaki-tabinet.com/course/723"}, {"id": "kumamoto", "region": "kyushu-okinawa", "name": {"ja": "熊本県", "en": "Kumamoto"}, "spots": ["熊本城・水前寺成趣園— 城と庭園で熊本の歴史を学ぶ定番。", "阿蘇・草千里ヶ浜・大観峰— カルデラの草原と火山景観。火口周辺は規制情報を必ず確認。", "黒川温泉— 山間の温泉街で露天風呂巡りが人気。", "天草— 海、教会集落、イルカウォッチング。", "通潤橋・上色見熊野座神社など県内各地の史跡・神社。"], "food": ["馬刺し", "太平燕（タイピーエン）", "熊本ラーメン"], "season": "春（桜・新緑の阿蘇）、秋（草原と紅葉）。冬は温泉が魅力だが阿蘇・黒川は冷え込みと路面凍結に注意。夏は天草の海がよいが台風に注意。", "hub": "熊本駅、阿蘇くまもと空港。阿蘇・黒川・天草はレンタカーや高速バスの時刻確認が重要。", "url": "https://kumamoto.guide/spots/"}, {"id": "oita", "region": "kyushu-okinawa", "name": {"ja": "大分県", "en": "Oita"}, "spots": ["別府温泉・地獄めぐり— 色や噴気の異なる温泉源泉を見学し、入浴と組み合わせる。", "由布院・金鱗湖・湯の坪街道— 由布岳を望む温泉地と散策・買い物。", "九重“夢”大吊橋・くじゅうエリア— 高原、滝、花公園などの自然景観。", "宇佐神宮・国東半島— 八幡信仰の総本宮と石仏・寺院文化。", "臼杵石仏・豊後大野の滝など— 歴史と自然を組み合わせる周遊先。"], "food": ["とり天", "地獄蒸し料理", "関あじ・関さば（旬に注意）"], "season": "通年温泉が楽しめる。春・秋は高原と街歩き、秋〜冬早朝は金鱗湖の朝霧、冬は温泉と旬の魚。夏は高原が比較的涼しい。", "hub": "大分駅、別府駅、由布院駅、大分空港。博多からの特急・高速バス、県内周遊はレンタカーが便利。", "url": "https://www.visit-oita.jp/myplan/detail/149"}, {"id": "miyazaki", "region": "kyushu-okinawa", "name": {"ja": "宮崎県", "en": "Miyazaki"}, "spots": ["青島・青島神社— 亜熱帯植物と奇岩に囲まれた小さな島。", "鵜戸神宮— 海沿いの洞窟内に本殿がある神社。", "高千穂峡・天岩戸神社— 柱状節理の峡谷、滝、神話ゆかりの地。", "飫肥城下町— 武家屋敷や石垣が残る歴史地区。", "都井岬、霧島連山の麓、綾町など— 野生馬、海岸、森林・酒蔵巡り。"], "food": ["チキン南蛮", "宮崎牛", "地鶏炭火焼"], "season": "春・秋のドライブと峡谷散策。冬も比較的温暖で海岸観光に向く。夏は海水浴が魅力だが台風・日差し対策が必要。", "hub": "宮崎ブーゲンビリア空港、宮崎駅。県内は車移動が中心で、高千穂方面はバス時刻と所要時間の確認が必須。", "url": "https://www.kanko-miyazaki.jp/course/course49"}, {"id": "kagoshima", "region": "kyushu-okinawa", "name": {"ja": "鹿児島県", "en": "Kagoshima"}, "spots": ["桜島— 錦江湾越しに望む活火山で、フェリーで渡って展望・足湯等を楽しむ。", "仙巌園・天文館— 島津家の庭園・歴史と、市街地の食・買い物。", "霧島神宮・霧島温泉郷— 山岳信仰と温泉。", "指宿温泉・開聞岳周辺— 砂むし温泉などで知られる南薩摩。", "屋久島・奄美大島などの離島— 世界自然遺産の森や島文化。移動日と天候予備日が必要。"], "food": ["かごしま黒豚（とんかつ・しゃぶしゃぶ）", "さつま揚げ（つけあげ）", "白熊（かき氷）"], "season": "春・秋の市街地・霧島・指宿周遊。冬も比較的温暖。屋久島は雨が多いため季節を問わず防水装備と日程の余裕が必要。夏は台風に注意。", "hub": "鹿児島中央駅、鹿児島空港、天文館。離島は航空便・フェリーの欠航に備える。", "url": "https://www.kagoshima-kankou.com/theme/manabi"}, {"id": "okinawa", "region": "kyushu-okinawa", "name": {"ja": "沖縄県", "en": "Okinawa"}, "spots": ["首里城公園— 琉球王国の歴史を伝える地。復元された正殿は2026年11月23日から公開（内部は日時指定の事前予約制、有料区域は大人1,000円・2026-12-20確認。最新は公式サイトで確認）。", "国際通り・牧志公設市場・壺屋やちむん通り— 買い物、食、焼き物を徒歩で巡れる。", "沖縄美ら海水族館・海洋博公園— 大水槽で知られる本島北部の代表施設。", "美浜アメリカンビレッジ— 海辺の商業・飲食エリアと夕景。", "石垣島・宮古島・慶良間諸島などの離島— 海と島文化。船・航空便と海況確認が前提。"], "food": ["沖縄そば", "ゴーヤーチャンプルー等の郷土料理", "タコライス"], "season": "海水浴は概ね春末〜秋初めが中心で、施設・ビーチの開設期間を確認。冬は温暖で街歩き・歴史観光に向くが海水浴には寒い場合がある。台風シーズンは日程変更に備える。", "hub": "那覇空港、ゆいレール沿線（県庁前・牧志・首里方面）、那覇バスターミナル。本島北部・離島はバス・船・航空便の時刻確認が重要で、レンタカーは渋滞と駐車場を考慮する。", "url": "https://www.okinawastory.jp/news/tourism/4128"}];
 // ルート⇔県の相互リンク用マッピング／対象旅行者
+// 行程内店舗へのGoogleマップ（Googleビジネスプロフィール）リンク付与（2026-12-31 nori指示
+// 「巡回して全ての店舗にGoogleビジネス掲載してください」）。店舗カード（day_route_shops.js）と
+// 同じ方式で、実在店舗のストップに gmapQuery（公式掲載名＋所在地・ランドマーク）を後付けする。
+// クエリはGoogle掲載情報（掲載名・住所・place_id）を2026-12-31にウェブ照合して組み立てた。
+// 画面側は公式検索スキーム https://www.google.com/maps/search/?api=1&query= に載せる。
+// 評価・口コミ件数などの数値は転載しない（リンク先で見る形）。
+(() => {
+  const GMAP_ITIN = {
+    kanazawa: [
+      ["おでん居酒屋 三幸 本店", "おでん居酒屋 三幸 本店 片町1-10-3 金沢"],
+      ["金澤おでん 赤玉本店", "金澤おでん 赤玉本店 片町2-21-2 金沢"],
+      ["いたる 香林坊店", "いたる 香林坊店 片町 金沢"],
+      ["居酒屋 花組", "居酒屋 花組 木倉町 金沢"],
+      ["もりもり寿し 片町店", "もりもり寿し 片町店 金劇パシオン 金沢"],
+      ["DINING BAR GREEN", "DINING BAR GREEN 片町 金沢"],
+      ["お座敷BAR & 甘味処 籠", "お座敷BAR & 甘味処 籠 木倉町 金沢"],
+      ["excAve", "excAve EVENT SPACE 片町 RENNビル 金沢"],
+      ["テルメ金沢", "テルメ金沢 松島町 金沢西インター"],
+    ],
+    nonoichi: [
+      ["焼肉 和まる 若松本店", "焼肉 和まる 若松本店 野々市 若松町"],
+      ["味亜全域厨房 一五茶屋", "味亜全域厨房 一五茶屋 野々市 堀内"],
+      ["大衆割烹 田舎小屋", "田舎小屋 野々市 本町"],
+      ["brewboys", "brewboys ブリューボーイズ 野々市 横宮町"],
+      ["YELL CAFE", "YELL CAFE エールカフェ 野々市 三納"],
+      ["しあわせの湯", "源泉掛け流し温泉 しあわせの湯 野々市 横宮町"],
+    ],
+  };
+  for (const [rid, pairs] of Object.entries(GMAP_ITIN)) {
+    const r = ROUTES.find((x) => x.id === rid);
+    if (!r) continue;
+    const apply = (s) => {
+      if (!s || !s.name || !s.name.ja) return;
+      for (const [frag, q] of pairs) if (s.name.ja.includes(frag)) { s.gmapQuery = q; break; }
+    };
+    (r.itinerary || []).forEach(apply);
+    (r.itinGroups || []).forEach((sec) => (sec.groups || []).forEach((g) => (g.spots || []).forEach(apply)));
+  }
+})();
+
 const ROUTE_PREFS = {"golden": ["tokyo", "kanagawa", "kyoto"], "kanazawa": ["ishikawa"], "nonoichi": ["ishikawa"], "oita": ["oita"], "week-golden": ["tokyo", "kanagawa", "kyoto", "nara", "osaka"], "week-north": ["hokkaido", "aomori", "miyagi", "yamagata"], "week-hokuriku": ["toyama", "ishikawa", "fukui", "kyoto", "osaka"], "week-onsen": ["oita", "kumamoto", "nagasaki"], "week-gourmet": ["tokyo", "aichi", "osaka", "hiroshima", "fukuoka"], "week-castle": ["tokyo", "nagano", "aichi", "shiga", "kyoto", "hyogo", "osaka"], "week-nature": ["tokyo", "yamanashi", "nagano", "gifu", "ishikawa"], "week-kyushu": ["fukuoka", "nagasaki", "kumamoto", "kagoshima", "oita"], "week-setouchi": ["okayama", "kagawa", "ehime", "kochi", "tokushima"], "week-okinawa": ["tokyo", "kanagawa", "kyoto", "okinawa"], "region-hokkaido": ["hokkaido"], "region-tohoku": ["miyagi", "yamagata"], "region-kanto": ["tokyo", "kanagawa", "saitama", "tochigi", "chiba", "ibaraki"], "region-tokai": ["aichi", "mie", "gifu"], "region-kansai": ["kyoto", "nara", "osaka", "hyogo", "wakayama"], "region-hiroshima": ["hiroshima"], "region-fukuoka": ["fukuoka", "saga"], "region-tsushima": ["nagasaki"], "hokuriku": ["ishikawa", "fukui"], "kyushu": ["fukuoka", "oita", "kumamoto"], "hokkaido": ["hokkaido"], "tohoku": ["miyagi", "yamagata", "aomori"], "setouchi": ["okayama", "kagawa", "ehime"], "okinawa": ["okinawa"]};
 const ROUTE_AUDIENCE = {"golden": ["first", "family"], "kanazawa": ["repeater", "foodie", "couple"], "nonoichi": ["repeater", "foodie", "solo"], "oita": ["first", "couple", "repeater"], "week-golden": ["first", "family"], "week-north": ["repeater", "foodie"], "week-hokuriku": ["repeater", "foodie"], "week-onsen": ["repeater", "couple", "solo"], "week-gourmet": ["foodie", "repeater"], "week-castle": ["repeater", "solo"], "week-nature": ["repeater", "solo", "couple"], "week-kyushu": ["repeater", "family"], "week-setouchi": ["repeater", "solo"], "week-okinawa": ["first", "family"], "region-hokkaido": ["first", "family"], "region-tohoku": ["repeater", "foodie"], "region-kanto": ["first", "family"], "region-tokai": ["repeater", "foodie"], "region-kansai": ["first", "family"], "region-hiroshima": ["first", "repeater"], "region-fukuoka": ["first", "foodie", "solo"], "region-tsushima": ["repeater", "solo"], "hokuriku": ["foodie", "repeater"], "kyushu": ["repeater", "couple"], "hokkaido": ["first", "family"], "tohoku": ["repeater", "foodie"], "setouchi": ["repeater", "solo"], "okinawa": ["first", "family", "couple"]};
 
@@ -8396,6 +8437,22 @@ Object.assign(I18N["de"], {"itin_time_official": "Zeiten auf der offiziellen Web
 Object.assign(I18N["it"], {"itin_time_official": "Controlla gli orari sul sito ufficiale", "itin_official_link": "Sito ufficiale: orari, apertura e prezzi (esterno)"});
 Object.assign(I18N["pt"], {"itin_time_official": "Confira os horários no site oficial", "itin_official_link": "Site oficial: horários, funcionamento e preços (externo)"});
 
+// 行程内店舗のGoogleマップリンクのラベル（2026-12-31。日帰りルート側 day_routes_i18n の "gmap" と同一文言）
+Object.assign(I18N["ja"], {"gmap": "Googleマップで見る"});
+Object.assign(I18N["en"], {"gmap": "View on Google Maps"});
+Object.assign(I18N["zh-TW"], {"gmap": "在 Google 地圖查看"});
+Object.assign(I18N["zh-CN"], {"gmap": "在 Google 地图查看"});
+Object.assign(I18N["ko"], {"gmap": "Google 지도에서 보기"});
+Object.assign(I18N["th"], {"gmap": "ดูใน Google Maps"});
+Object.assign(I18N["vi"], {"gmap": "Xem trên Google Maps"});
+Object.assign(I18N["id"], {"gmap": "Lihat di Google Maps"});
+Object.assign(I18N["ms"], {"gmap": "Lihat di Google Maps"});
+Object.assign(I18N["es"], {"gmap": "Ver en Google Maps"});
+Object.assign(I18N["fr"], {"gmap": "Voir sur Google Maps"});
+Object.assign(I18N["de"], {"gmap": "Auf Google Maps ansehen"});
+Object.assign(I18N["it"], {"gmap": "Vedi su Google Maps"});
+Object.assign(I18N["pt"], {"gmap": "Ver no Google Maps"});
+
 // 2026-12-20隔離統合: 予算「要確認」ルートに自動¥レンジを出さないための1キー（機械翻訳）
 I18N["ja"].budget_unknown = "予算は未確定です（自動試算は出しません。船・バス・宿は公式で確認）";
 I18N["en"].budget_unknown = "Budget not yet worked out (no automatic estimate; check boats, buses and lodging officially)";
@@ -10617,7 +10674,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = { ROUTE_PH
               ${s.check ? `<span class="chip itin-check">⚠ ${t("itin_check")}</span>` : ""}
               <p>${esc(loc(s.desc))}</p>
               <p class="muted"><strong>${t("itin_tip")}:</strong> ${esc(loc(s.tip))}</p>${safetyHtml(s)}${spotUrl(s) ? `
-              <p class="itin-official"><a href="${esc(spotUrl(s))}" target="_blank" rel="noopener noreferrer" data-spot-official>${t("itin_official_link")} ↗</a></p>` : ""}
+              <p class="itin-official"><a href="${esc(spotUrl(s))}" target="_blank" rel="noopener noreferrer" data-spot-official>${t("itin_official_link")} ↗</a></p>` : ""}${typeof s.gmapQuery === "string" && s.gmapQuery ? `
+              <p class="itin-gmap"><a class="gmap-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.gmapQuery)}" target="_blank" rel="noopener noreferrer">📍 ${t("gmap")}</a></p>` : ""}
               ${s.next ? `<p class="itin-next">↓ ${t("itin_next")}: ${t("itin_" + s.next.mode)}${s.next.min ? " " + t("itin_min").replace("{n}", s.next.min) : ""}</p>` : ""}
             </div>
           </article>`;
@@ -13404,6 +13462,107 @@ const DAY_ROUTES = [
   },
 
 ];
+
+// 行程内店舗へのGoogleマップ（Googleビジネスプロフィール）リンク付与（2026-12-31 nori指示）。
+// 店舗カード（day_route_shops.js）と重なる店舗はカード側と同一クエリを使い、それ以外は
+// Google掲載情報（掲載名・住所・place_id）を2026-12-31にウェブ照合して組み立てた。
+// 照合キー（frag）はスポット名または closedNote 中の店名表記。画面側は公式検索スキーム
+// https://www.google.com/maps/search/?api=1&query= に載せる。評価等の数値は転載しない。
+(() => {
+  const GMAP_DAY = {
+    "day-fukui-awara-tojinbo": [
+      ["セントピアあわら", "セントピアあわら あわら温泉 福井"],
+    ],
+    "day-aomori-nebuta-festival": [
+      ["A-FACTORY", "A-FACTORY 青森駅 柳川"],
+    ],
+    "day-aomori-year-round": [
+      ["A-FACTORY", "A-FACTORY 青森駅 柳川"],
+    ],
+    "day-otaru-canal-sakaimachi-sushi": [
+      ["北一硝子三号館", "北一硝子 三号館 堺町 小樽"],
+      ["小樽オルゴール堂本館", "小樽オルゴール堂 本館 メルヘン交差点 小樽"],
+      ["おたる政寿司本店", "おたる政寿司 本店"],
+      ["ルタオ本店", "ルタオ 本店 小樽 堺町"],
+    ],
+    "day-yufuin-yunotsubo-kinrin-onsen": [
+      ["B-speak", "B-speak 湯布院"],
+      ["由布まぶし心", "由布まぶし心 金鱗湖本店"],
+      ["Milch", "由布院ミルヒ 湯の坪街道 湯布院"],
+      ["ゆのつぼ温泉", "ゆのつぼ温泉 湯布院 川上"],
+    ],
+    "day-shirakawago-gassho-ogimachi": [
+      ["蕎麦 脇本", "蕎麦 脇本 白川郷"],
+      ["ぷりんの家", "ぷりんの家 白川郷"],
+    ],
+    "day-beppu-jigoku-jigokumushi-takegawara": [
+      ["地獄蒸し工房鉄輪", "地獄蒸し工房 鉄輪 別府"],
+      ["竹瓦温泉", "竹瓦温泉 元町 別府"],
+    ],
+    "day-kotohira-konpira-udon-experience": [
+      ["中野うどん学校", "中野うどん学校 琴平校"],
+    ],
+    "day-niigata-port-market-sake": [
+      ["ぽんしゅ館", "ぽんしゅ館 新潟驛店 新潟駅 CoCoLo"],
+      ["万代島鮮魚センター", "万代島鮮魚センター ピアBandai 新潟"],
+    ],
+    "day-naruto-uzushio-otsuka-museum": [
+      ["カフェ・ド・ジヴェルニー", "カフェ・ド・ジヴェルニー 大塚国際美術館"],
+    ],
+    "day-arita-porcelain-town-museum": [
+      ["ギャラリー有田", "ギャラリー有田 佐賀県有田町"],
+    ],
+    "day-hagi-castletown-shoin": [
+      ["松陰食堂", "松陰食堂 松陰神社 萩"],
+      ["萩暦", "萩暦 萩・明倫学舎"],
+    ],
+    "day-hirosaki-castle-neputa-apple": [
+      ["大正浪漫喫茶室", "大正浪漫喫茶室 藤田記念庭園 弘前"],
+      ["津軽旨米屋", "津軽旨米屋 津軽藩ねぷた村 弘前"],
+    ],
+    "day-kamakura-hachimangu-hase-daibutsu": [
+      ["豊島屋本店", "豊島屋 本店 鎌倉 若宮大路"],
+      ["力餅家", "力餅家 坂ノ下 鎌倉 長谷"],
+    ],
+    "day-narita-shinshoji-omotesando-unagi": [
+      ["川豊本店", "川豊 本店 成田山表参道"],
+      ["三芳家", "三芳家 成田山表参道"],
+    ],
+    "day-sakata-sankyo-honma-somaro": [
+      ["平田牧場", "平田牧場 とんや 酒田店"],
+      ["ヒヨリベーカリー", "小幡楼 日和山 酒田"],
+    ],
+    "day-tottori-sakyu-sandmuseum-hakuto": [
+      ["鳥取砂丘会館", "鳥取砂丘会館 レストラン"],
+    ],
+    "day-matsuyama-castle-dogo-onsen": [
+      ["道後温泉本館", "道後温泉本館 道後湯之町 松山"],
+    ],
+    "day-matsue-castle-horikawa-shinjiko": [
+      ["彩雲堂本店", "彩雲堂 本店 松江 天神町"],
+    ],
+    "day-kusatsu-yubatake-yumomi-sanyu": [
+      ["御座之湯", "御座之湯 湯畑 草津"],
+      ["西の河原露天風呂", "草津温泉 西の河原露天風呂 西の河原公園 草津"],
+    ],
+    "day-hakodate-nightview-gourmet": [
+      ["金森赤レンガ倉庫", "金森赤レンガ倉庫 末広町 函館"],
+    ],
+  };
+  for (const [rid, pairs] of Object.entries(GMAP_DAY)) {
+    const r = DAY_ROUTES.find((x) => x.id === rid);
+    if (!r) continue;
+    // 第1パス: スポット名だけで照合（注記に別店舗名が混ざる誤爆を防ぐ）
+    for (const s of r.spots || []) {
+      for (const [frag, q] of pairs) if ((s.name || "").includes(frag)) { s.gmapQuery = q; break; }
+    }
+    // 第2パス: 名前で付かなかったスポットは注記（closedNote）内の店名で照合
+    for (const s of r.spots || []) {
+      if (s.gmapQuery) continue;
+      for (const [frag, q] of pairs) if ((s.closedNote || "").includes(frag)) { s.gmapQuery = q; break; }
+    }
+  }
+})();
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { DAY_ROUTE_GENRES, REGION_TIME_RULES, DAY_ROUTES };
@@ -17860,7 +18019,13 @@ if(typeof module!=="undefined"){module.exports={summarizeMock,runTests};if(requi
       const stay = s.stayMin > 0 ? ` <span class="muted">（${esc(t("stay", { n: s.stayMin }))}）</span>` : "";
       const fee = typeof s.feeJpy === "number" ? ` <span class="muted">${yen(s.feeJpy)}</span>` : "";
       const closed = s.closedNote ? `<br><span class="muted">${esc(s.closedNote)}</span>` : "";
-      return `<li><strong>${esc(s.time)}</strong> ${esc(s.name)}${stay}${fee}${closed}</li>`;
+      // 店舗ストップにはGoogleマップ（Googleビジネスプロフィール）へのリンクを出す。
+      // 店舗カードと同じ公式検索スキーム・同じラベル（i18n "gmap"）にそろえる（2026-12-31）
+      const gmapLabel = t && t("gmap") !== "gmap" ? t("gmap") : "Googleマップで見る";
+      const gmap = typeof s.gmapQuery === "string" && s.gmapQuery
+        ? ` <a class="gmap-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.gmapQuery)}" target="_blank" rel="noopener noreferrer">📍 ${esc(gmapLabel)}</a>`
+        : "";
+      return `<li><strong>${esc(s.time)}</strong> ${esc(s.name)}${stay}${fee}${gmap}${closed}</li>`;
     }).join("");
     return `<article class="card">
       ${routePhotoHtml(route, ctx.lang) || routeFallbackHtml(route, ctx.lang)}
