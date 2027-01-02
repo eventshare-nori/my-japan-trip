@@ -12547,14 +12547,14 @@ const DAY_ROUTES = [
     seasonNote: "外宮・内宮の参拝時間は1〜4月・9月5:00〜18:00、5〜8月5:00〜19:00、10〜12月5:00〜17:00とされるため、内宮の後ろ倒しはしない。おかげ横丁は9:30開店で閉店は季節・曜日で17:00〜18:00とされる",
     timeAllocation: { moveLimitMin: 75, movePlanNote: "徒歩＋バスで移動合計約70分見込み（仮置き・要確認）、B型上限75分以内。外宮から内宮へ一方向に進み引き返さない", lunchMin: 90, bufferMin: 60 },
     sources: [
-      { label: "せんぐう館 公式パンフレット（入館9:00〜16:00・第2第4火曜休館・一般300円、2019年版）", url: "https://www.sengukan.jp/wp/wp-content/themes/sengukan/media/pdf/user_guide/sengukan_panf_2019.pdf", checked: "2026-12-13" },
+      { label: "せんぐう館 公式サイト（開館9:00〜16:30・入館16:00まで・第2第4火曜休館・団体20名以上200円を現行ページで確認。一般300円は公式パンフレット2019年版）", url: "https://www.sengukan.jp/en/", checked: "2027-01-02" },
       { label: "おかげ横丁 公式総合案内（9:30〜17:00季節により異なる・店舗季節で営業時間が異なる）", url: "https://okageyokocho.com/guide/", checked: "2026-12-13" },
       { label: "伊勢神宮・おかげ横丁 二次情報（参拝時間は二次一致・公式直接未確認）", url: "https://rojico.com/ja-JP/blog/ise-jingu-oharaimachi-okage-yokocho-guide/", checked: "2026-12-13" },
     ],
     spots: [
       { time: "08:30", name: "伊勢市駅 集合・外宮へ徒歩", stayMin: 0 },
       { time: "08:45", name: "伊勢神宮 外宮（豊受大神宮）参拝", stayMin: 60, feeJpy: 0, closedNote: "参拝時間は季節別（10〜12月5:00〜17:00等）、通常参拝は無料とされる（二次一致・公式直接未確認）", sourceUrl: "https://rojico.com/ja-JP/blog/ise-jingu-oharaimachi-okage-yokocho-guide/", checkedAt: "2026-12-13" },
-      { time: "10:00", name: "せんぐう館（式年遷宮記念館、任意）", stayMin: 45, feeJpy: 300, closedNote: "入館9:00〜16:00（観覧16:30まで）、一般300円、毎月第2・第4火曜（祝日の場合は翌日）休館（公式パンフレット2019年版で確認・最新要再確認）", sourceUrl: "https://www.sengukan.jp/wp/wp-content/themes/sengukan/media/pdf/user_guide/sengukan_panf_2019.pdf", checkedAt: "2026-12-13" },
+      { time: "10:00", name: "せんぐう館（式年遷宮記念館、任意）", stayMin: 45, feeJpy: 300, closedNote: "入館9:00〜16:00（観覧16:30まで）、一般300円・小中学生100円、団体20名以上は1人200円。毎月第2・第4火曜（祝日の場合は翌日）休館、展示替えで臨時休館・時間変更の場合あり（開館時間・休館日・団体料金は公式サイト現行ページで確認。一般・小中学生料金は公式パンフレット2019年版）", sourceUrl: "https://www.sengukan.jp/en/", checkedAt: "2027-01-02" },
       { time: "11:30", name: "おはらい町・おかげ横丁で昼食・食べ歩き", stayMin: 90, feeJpy: 0, closedNote: "総合案内9:30〜17:00（季節により異なる）、営業時間は店舗・季節で異なる（公式確認）。入場無料・月別営業時間の詳細は二次一致。飲食は実費", sourceUrl: "https://okageyokocho.com/guide/", checkedAt: "2026-12-13" },
       { time: "13:15", name: "伊勢神宮 内宮（皇大神宮）参拝", stayMin: 90, feeJpy: 0, closedNote: "参拝時間は季節別（公式確認: 1〜4月・9月5:00〜18:00、5〜8月5:00〜19:00、10〜12月5:00〜17:00）。お正月は特別時間（12/31 5:00〜終日、1/1〜3終日、1/4 0:00〜20:00、1/5・6 5:00〜20:00、1/7以降5:00〜18:00）。通常参拝は無料。祭典日は参拝範囲が制限される場合ありとされる（この点は二次情報）", sourceUrl: "https://www.isejingu.or.jp/visit/", checkedAt: "2027-01-02" },
       { time: "15:00", name: "おかげ横丁で土産・休憩・予備時間", stayMin: 60 },
